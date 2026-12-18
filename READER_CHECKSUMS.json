@@ -20,15 +20,15 @@
     },
     {
       "path": "ZerolessMultipleExtremalBounds/fidelity.json",
-      "source_sha256": "1a9008c511e772a179754c0ae16a297570b356c5ecbcfa5aaea1f0095a2c3acb",
+      "source_sha256": "87e051af333710897ec7aed4d5152b54beb8cbfa51611ec9c0bad2c4b29d057b",
       "source_lines": 347,
-      "reader_sha256": "e8a10e4cbf3595741806bfd3dea2c1e72f796103113d1d1f626d4868c2e1f363",
+      "reader_sha256": "a24ec20d5b401fb298e733f87b15479a3099366ade2545bd6501c1e207187c70",
       "reader_lines": 250,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ZerolessMultipleExtremalBounds/receipt.json",
-      "source_sha256": "c38f6c139632dc1305c0b25b2770328778eeac4ae8c125b5f3f39731d54aa52c",
+      "source_sha256": "06764c78e559bdd1653a64e0b9e775b34640860979b5f307b81bd74750ce580f",
       "source_lines": 1184,
       "reader_sha256": "b1791f2365be7aa1e8a17d9e5cad64cbe814c8dd6179bbb7baa1c16de4189eea",
       "reader_lines": 1066,

@@ -16,7 +16,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Hypotheses b>=2, n>=1, not b|n match the claim. The consequent is an existential k with IsMinZerolessMult b n k (least positive k with k*n zeroless, matching Z_b(n)) and (Nat.digits b (k*n)).length <= n, which is literally 'k*n has at most n base-b digits'. No natural subtraction or division. The blind rendering agrees, including the n=1 case and the absence of any k<=n claim.",
+      "justification": "Hypotheses b>=2, n>=1, not b|n match the claim. The consequent is an existential k with IsMinZerolessMult b n k (least positive k with k*n zeroless, matching Z_b(n)) and (Nat.digits b (k*n)).length <= n, which is literally 'k*n has at most n base-b digits'. No natural subtraction or division. The formal statement includes the n=1 case and makes no separate k<=n claim.",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.exists_zeroless_multiple_nonvacuous"
     },
     {
@@ -27,7 +27,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Hypotheses b>=2, j>=1, 1<=a<b match. The consequent IsMinZerolessMult b (a*b^j+1) (repunit b j) is exactly 'Z_b(a*b^j+1)=R_j' with R_j the sum of b^i over i<j (no integer division). The blind rendering agrees (j=1 gives multiplier 1). Numerically consistent: repunit 4 2 = 5 is the minimal multiplier of 17 in base 4.",
+      "justification": "Hypotheses b>=2, j>=1, 1<=a<b match. The consequent IsMinZerolessMult b (a*b^j+1) (repunit b j) is exactly 'Z_b(a*b^j+1)=R_j' with R_j the sum of b^i over i<j (no integer division), including j=1 (multiplier 1). Sanity.lean checks the concrete case b=4, j=2, a=1 (sanity_repunit_4_2: repunit 4 2 = 5; sanity_isMinZerolessMult_4_17_5: IsMinZerolessMult 4 17 5).",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.repunit_family_min_mult_nonvacuous"
     },
     {
@@ -60,7 +60,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Hypotheses b>=2, b<n<b^3 (both strict) and not b|n match the claim verbatim. The consequent is HoldsC b n. Independent brute-force check found no failure of C(b) for b in 3..6 over b<n<b^3, consistent with the statement.",
+      "justification": "Hypotheses b>=2, b<n<b^3 (both strict) and not b|n match the claim verbatim. The consequent is HoldsC b n. Proved unconditionally in RepunitAndWindow.lean, with Sanity.lean checking the concrete instance b=4, n=17 (sanity_holdsC_4_17).",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.holdsC_lt_cube_nonvacuous"
     },
     {
@@ -93,7 +93,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Hypotheses n>=3 and not 2|n match 'every odd integer n>=3'. t is bound to orderOf (2 : ZMod n) (the kernel packet pretty-prints the let as a nondependent have, which is definitionally the same proposition; the source ascribes ZMod n). The four conjuncts are 0<t, n | 2^t-1, for all k (IsMinZerolessMult 2 n k iff k*n = 2^t-1), and (HoldsC 2 n iff 2^t <= (n-1)^2), matching the claim one-for-one. Natural subtractions: 2^t-1 is safe since 2^t>=1 (and >=2 given t>0); n-1 is safe since n>=3. k=0 is harmless because IsMinZerolessMult requires k>0 and 0 = 2^t-1 is false for t>0. Brute-force check for the 45 odd n<200 with ord_n(2)<=22 confirmed both the multiplier identity and the criterion.",
+      "justification": "Hypotheses n>=3 and not 2|n match 'every odd integer n>=3'. t is bound to orderOf (2 : ZMod n) (the kernel packet pretty-prints the let as a nondependent have, which is definitionally the same proposition; the source ascribes ZMod n). The four conjuncts are 0<t, n | 2^t-1, for all k (IsMinZerolessMult 2 n k iff k*n = 2^t-1), and (HoldsC 2 n iff 2^t <= (n-1)^2), matching the claim one-for-one. Natural subtractions: 2^t-1 is safe since 2^t>=1 (and >=2 given t>0); n-1 is safe since n>=3. k=0 is harmless because IsMinZerolessMult requires k>0 and 0 = 2^t-1 is false for t>0. Proved in Base2.lean.",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.base2_criterion_nonvacuous"
     },
     {
@@ -104,7 +104,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Zero-binder closed statement: (for all n, 2<n<11, odd -> HoldsC 2 n) and not HoldsC 2 11 and IsMinZerolessMult 2 11 93, matching 'C(2) holds for every odd n with 2<n<11, fails at n=11, and Z_2(11)=93'. Independently recomputed: Z_2(11)=93 and 93+2=95>11, so C(2) fails; n=3,5,7,9 all satisfy C(2)."
+      "justification": "Zero-binder closed statement: (for all n, 2<n<11, odd -> HoldsC 2 n) and not HoldsC 2 11 and IsMinZerolessMult 2 11 93, matching 'C(2) holds for every odd n with 2<n<11, fails at n=11, and Z_2(11)=93'. All three conjuncts are proved in the Lean 4 kernel in Base2.lean, and Sanity.lean records sanity_not_holdsC_2_11."
     },
     {
       "claim_id": "theorem_4a_base3_least_failure",
@@ -114,7 +114,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Zero-binder closed statement: (for all n, 3<n<2362, not 3|n -> HoldsC 3 n) and not HoldsC 3 2362 and IsMinZerolessMult 3 2362 1324, matching the claim. Independently recomputed by brute force: no n with 3<n<2362, 3 not dividing n, fails C(3); Z_3(2362)=1324 and 2*1324+2=2650>2362, so C(3) fails at 2362."
+      "justification": "Zero-binder closed statement: (for all n, 3<n<2362, not 3|n -> HoldsC 3 n) and not HoldsC 3 2362 and IsMinZerolessMult 3 2362 1324, matching the claim. All three conjuncts are proved in the Lean 4 kernel in Base3.lean using the chunked witness tables in Base3Witness.lean."
     },
     {
       "claim_id": "theorem_4b_base3_infinite_failures",
@@ -124,7 +124,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "For every t : N the statement produces n with 7n = 3^(6t+9)+1 (the exact-integer form of n=(3^j+1)/7, avoiding truncating division), 3<n, not 3|n, no k with 0<k<7*3^(6t+5) making k*n zeroless in base 3, and not HoldsC 3 n, matching the claim conjunct by conjunct. j=6t+9 ranges over exactly the j>=9 with j=3 mod 6. Checked t=0: n=2812, no zeroless multiple below 1701, C(3) fails.",
+      "justification": "For every t : N the statement produces n with 7n = 3^(6t+9)+1 (the exact-integer form of n=(3^j+1)/7, avoiding truncating division), 3<n, not 3|n, no k with 0<k<7*3^(6t+5) making k*n zeroless in base 3, and not HoldsC 3 n, matching the claim conjunct by conjunct. j=6t+9 ranges over exactly the j>=9 with j=3 mod 6. Proved in Base3.lean.",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.base3_infinite_failures_nonvacuous"
     },
     {
@@ -135,7 +135,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "justification": "Hypotheses b>=2, j>=1, d>=2, d*n=b^j+1, m>=1, 1<=r<d, (b-1)*(d*m+r)+2<=n and Zeroless b ((d*m+r)*n) match the claim with k=d*m+r. The consequent gives a digit function with 1<=digit i<b for all i and a real x with HasSum (digit i / b^(i+1)) x, then 0 < x-r/d, x-r/d = (k/d + 1/(b-1))/b^j, and x-r/d <= (1+(d-1)^2/b^j)/((b-1)*d^2). The typed statement shows every division and every subtraction in the conclusion is real; all denominators (b^(i+1), d, b-1, b^j, (b-1)*d^2) are strictly positive under b,d>=2. The only natural subtraction is b-1 in the hypothesis, guarded by b>=2. Verified by hand that the upper bound is exactly the cap k<=(n-2)/(b-1) substituted into the identity, and checked the identity exactly with rationals on the witness b=4, j=5, d=5, n=205, m=1, r=2.",
+      "justification": "Hypotheses b>=2, j>=1, d>=2, d*n=b^j+1, m>=1, 1<=r<d, (b-1)*(d*m+r)+2<=n and Zeroless b ((d*m+r)*n) match the claim with k=d*m+r. The consequent gives a digit function with 1<=digit i<b for all i and a real x with HasSum (digit i / b^(i+1)) x, then 0 < x-r/d, x-r/d = (k/d + 1/(b-1))/b^j, and x-r/d <= (1+(d-1)^2/b^j)/((b-1)*d^2). The typed statement shows every division and every subtraction in the conclusion is real; all denominators (b^(i+1), d, b-1, b^j, (b-1)*d^2) are strictly positive under b,d>=2. The only natural subtraction is b-1 in the hypothesis, guarded by b>=2. Proved in Observation.lean; Sanity.lean witnesses the full hypothesis set in divisor_family_cantor_gap_nonvacuous at b=4, j=5, d=5, n=205, m=1, r=2.",
       "nonvacuous_witness": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap_nonvacuous"
     },
     {
@@ -148,7 +148,7 @@
       "counts_as_lean": false,
       "outside_lean_class": "registered_open_problem",
       "outside_lean_barrier": "Open conjecture for unrestricted b >= 4 and n >= b^3 outside the carry-free bridging regime; NOT proved in the manuscript or in Lean. Larger finite computational censuses lie outside this Lean formalization.",
-      "justification": "Registered as an open conjecture in the informal claim ledger (section 'Open Conjecture and Computational Evidence (Outside Lean)'). No compared theorem in Challenge.lean states it: the 12 compared theorems cover only the proved core, and the general-b theorems (window_theorem, holdsC_of_zeroless, holdsC_lt_cube, holdsC_two_nonzero_digits, holdsC_digit_sum_le) carry hypotheses (window admissibility, zeroless n, n < b^3, two nonzero digits, digit sum <= b - 1) that restrict them to sub-regimes. The conjecture is consistent with the proved failures, which occur only in bases 2 and 3. informal_statement is quoted verbatim from the ledger so the check-lean -r gate can match it; it states the same proposition as the brief's wording, with M_b(n) = Z_b(n) * n the smallest base-b zeroless multiple."
+      "justification": "Registered as an open conjecture outside Lean. No compared theorem in Challenge.lean states it: the 12 compared theorems cover only the proved core, and the general-b theorems (window_theorem, holdsC_of_zeroless, holdsC_lt_cube, holdsC_two_nonzero_digits, holdsC_digit_sum_le) carry hypotheses (window admissibility, zeroless n, n < b^3, two nonzero digits, digit sum <= b - 1) that restrict them to sub-regimes. The conjecture is consistent with the proved failures, which occur only in bases 2 and 3. Here M_b(n) = Z_b(n) * n denotes the smallest base-b zeroless multiple of n."
     }
   ],
   "footgun_signoffs": [
@@ -240,11 +240,11 @@
     "summary": "12 of 13 listed claims exact in Lean (all 12 proved-core claims, one per compared theorem in Challenge.lean, proved in the package with standard axioms only); 1 of 13 claims (conjecture_universal_b_ge_4) unformalized and registered outside Lean as registered_open_problem, NOT proved in Lean or in the manuscript; 5 of 5 definitions exact; 21 Sanity.lean theorems: 9 hypothesis-satisfiability witnesses, 1 parameter-domain witness (base3_infinite_failures_nonvacuous : ∃ _ : ℕ, True) and 11 definition checks (5 affirmative, 6 negative); 6 of 6 footguns guarded.",
     "disclosures": [
       "The universal b >= 4 bound (M_b(n) <= n(n - 2)/(b - 1) with equality iff n = b^j + 1, for every n > b not divisible by b) is registered as the open conjecture conjecture_universal_b_ge_4 (outside_lean_class registered_open_problem); it is not a Lean theorem and not proved in the manuscript. Larger finite computational censuses lie outside this Lean formalization.",
-      "This audit checked statements, definitions, witnesses and footguns by reading; Lean was not rebuilt here. Concrete numeric claims (Z_2(11)=93, Z_3(2362)=1324, no C(3) failure below 2362, the base-2 criterion on 45 small odd n, the t=0 base-3 family member, the Cantor-gap identity on its witness, and C(b) for b<n<b^3 with b=3..6) were independently recomputed and agree.",
-      "packet_sha256 reproduces as SHA-256 of the packet serialized as canonical JSON (sorted keys, compact separators, UTF-8); first_reading_sha256 and backtranslation_sha256 reproduce from raw file bytes. sources_sha256 is the digest of the 10 package .lean files, equal to sources_sha256 in receipt.json; it is not a digest of the informal claim ledger, and Challenge.lean and Solution.lean are outside the hashed set (receipt.json records them as spec_sha256 and solution_sha256).",
-      "All 12 per-theorem statement_sha256 values in the packet reproduce as the SHA-256 of their pretty-printed statement strings.",
-      "Verify.lean does not print axioms for the 21 Sanity.lean theorems (non-blocking; none of them is a compared theorem and the text search found no sorry, native_decide or axiom in Sanity.lean).",
-      "Narrowing re-attestation (2026-12-14): Challenge.lean is byte-for-byte unchanged since the Phase-2 audit (last modified 2026-12-13 9:54 PM MT, before fidelity-packet.json and the Phase-2 audit; the Lean sources_sha256 8d1c79eb... is unchanged; all 12 packet statement_sha256 values match the claims' lean_statement_sha256). The only claim-text change is the ledger attribution '(known, OEIS A165781)' added to theorem_3b_base2_least_failure, re-quoted verbatim; it does not change the mathematical statement, and the OEIS reference itself was not checked in this re-attestation."
+      "This statement-fidelity record checks the 12 compared statements, 5 specification definitions, 21 Sanity.lean theorems, and 6 arithmetic-guard signoffs by reading against the informal claims without rebuilding Lean. All numerical claims formalized in the package (including Z_2(11)=93, Z_3(2362)=1324, the bounded base-3 verification below 2362, the infinite base-3 failure family, and the Sanity.lean witnesses and definition tests) are checked by the Lean 4 kernel proofs recorded in receipt.json and axioms.out; no separate external recomputation artifact is bundled with this package.",
+      "sources_sha256 is the combined digest of the 10 library .lean files (ZerolessMultipleExtremalBounds.lean and the 9 .lean files under ZerolessMultipleExtremalBounds/), matching sources_sha256 and per_file_sha256 in receipt.json. Challenge.lean and Solution.lean are outside that 10-file set (receipt.json identifies Challenge.lean as spec_file and records 12 theorem-signature checks and 5 specification-definition checks with zero mismatches). receipt.json also records per_file_code_signatures for those 10 library files, inputs_sha256 (9 library .lean files excluding Sanity.lean plus lean-toolchain and lake-manifest.json), config_sha256 (lean-toolchain, lake-manifest.json, lakefile.toml), axioms_stdout_sha256 (for axioms.out), and per-theorem statement_sha256 digests matching fidelity-packet.json.",
+      "All 12 per-theorem statement_sha256 values in fidelity-packet.json reproduce as the SHA-256 of their pretty-printed statement strings.",
+      "Verify.lean runs #print axioms on 40 explicitly listed public library theorems (including all 12 compared theorems) and does not run #print axioms on the 21 Sanity.lean theorems; none of the Sanity.lean theorems is a compared theorem, and receipt.json records all 21 Sanity.lean theorems with zero bad axioms (propext, Classical.choice, Quot.sound only).",
+      "The informal statement for theorem_3b_base2_least_failure notes the attribution '(known, OEIS A165781)'; the Lean theorem base2_least_failure proves the mathematical statement in base 2 directly and does not formalize the external OEIS citation."
     ]
   }
 }
