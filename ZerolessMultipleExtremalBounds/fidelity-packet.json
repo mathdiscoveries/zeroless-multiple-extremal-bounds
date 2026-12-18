@@ -1,0 +1,148 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ZerolessMultipleExtremalBounds.HoldsC",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (b n : ℕ) =>\n  ∃ (k : ℕ),\n    ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k ∧\n      (b - 1) * k + 2 ≤ n ∧ ((b - 1) * k + 2 = n ↔ ∃ (j : ℕ), 1 ≤ j ∧ n = b ^ j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ZerolessMultipleExtremalBounds.IsMinZerolessMult",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (b n k : ℕ) =>\n  0 < k ∧\n    ZerolessMultipleExtremalBounds.Zeroless b (k * n) ∧\n      ∀ (k' : ℕ), 0 < k' → ZerolessMultipleExtremalBounds.Zeroless b (k' * n) → k ≤ k'"
+    },
+    {
+      "kind": "def",
+      "name": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+      "type": "ℕ → ℕ → List ℕ → Prop",
+      "value": "fun (b g : ℕ) (ds : List ℕ) =>\n  1 ≤ g ∧\n    g < ds.length ∧\n      ∀ (i : ℕ), i + g ≤ ds.length → 1 ≤ (List.take g (List.drop i ds)).sum ∧ (List.take g (List.drop i ds)).sum ≤ b - 1"
+    },
+    {
+      "kind": "def",
+      "name": "ZerolessMultipleExtremalBounds.Zeroless",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (b m : ℕ) => 0 < m ∧ 0 ∉ b.digits m"
+    },
+    {
+      "kind": "def",
+      "name": "ZerolessMultipleExtremalBounds.repunit",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (b j : ℕ) => ∑ i ∈ Finset.range j, b ^ i"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.HoldsC",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.base2_criterion",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ZerolessMultipleExtremalBounds.base2_criterion",
+      "statement": "∀ (n : ℕ),\n  3 ≤ n →\n    ¬2 ∣ n →\n      have t := orderOf 2;\n      0 < t ∧ n ∣ 2 ^ t - 1 ∧ (∀ (k : ℕ), ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 n k ↔ k * n = 2 ^ t - 1) ∧ (ZerolessMultipleExtremalBounds.HoldsC 2 n ↔ 2 ^ t ≤ (n - 1) ^ 2)",
+      "statement_sha256": "6e5467e6fa485c1477793fc475b442fbf556cd63de0d910e59569f838a38c996"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.base2_least_failure",
+      "statement": "(∀ (n : ℕ), 2 < n → n < 11 → ¬2 ∣ n → ZerolessMultipleExtremalBounds.HoldsC 2 n) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 2 11 ∧ ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 11 93",
+      "statement_sha256": "d31597eb5ddb237738f66d29fc2ecce8161db0f01df910a45ef12ef87d17f062"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.base3_infinite_failures",
+      "statement": "∀ (t : ℕ), ∃ (n : ℕ), 7 * n = 3 ^ (6 * t + 9) + 1 ∧ 3 < n ∧ ¬3 ∣ n ∧ (∀ (k : ℕ), 0 < k → k < 7 * 3 ^ (6 * t + 5) → ¬ZerolessMultipleExtremalBounds.Zeroless 3 (k * n)) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 3 n",
+      "statement_sha256": "20e07aeaa2f27b36c9a036f137c81603bc0b8063584b0ab53c8f3650c058c941"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.base3_least_failure",
+      "statement": "(∀ (n : ℕ), 3 < n → n < 2362 → ¬3 ∣ n → ZerolessMultipleExtremalBounds.HoldsC 3 n) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 3 2362 ∧ ZerolessMultipleExtremalBounds.IsMinZerolessMult 3 2362 1324",
+      "statement_sha256": "3a35c2469c8507e906f43a07456623a5fcc0e098cdd7d0135bff50d7a315de42"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "statement": "∀ (b j d n m r : ℕ), 2 ≤ b → 1 ≤ j → 2 ≤ d → d * n = b ^ j + 1 → 1 ≤ m → 1 ≤ r → r < d → (b - 1) * (d * m + r) + 2 ≤ n → ZerolessMultipleExtremalBounds.Zeroless b ((d * m + r) * n) → ∃ (digit : ℕ → ℕ) (x : ℝ), (∀ (i : ℕ), 1 ≤ digit i ∧ digit i < b) ∧ HasSum (fun (i : ℕ) => ↑(digit i) / ↑b ^ (i + 1)) x ∧ 0 < x - ↑r / ↑d ∧ x - ↑r / ↑d = (↑(d * m + r) / ↑d + 1 / (↑b - 1)) / ↑b ^ j ∧ x - ↑r / ↑d ≤ (1 + (↑d - 1) ^ 2 / ↑b ^ j) / ((↑b - 1) * ↑d ^ 2)",
+      "statement_sha256": "cef7d9418774fcd2d2ea8869c9790f8f16cd3973692044a2beee9f9ef4329d89",
+      "statement_typed": "∀ (b j d n m r : ℕ), 2 ≤ b → 1 ≤ j → 2 ≤ d → d * n = b ^ j + 1 → 1 ≤ m → 1 ≤ r → r < d → (b - 1) * (d * m + r) + 2 ≤ n → ZerolessMultipleExtremalBounds.Zeroless b ((d * m + r) * n) → ∃ (digit : ℕ → ℕ) (x : ℝ), (∀ (i : ℕ), 1 ≤ digit i ∧ digit i < b) ∧ HasSum (fun (i : ℕ) => (↑(digit i) : ℝ) / (↑b : ℝ) ^ (i + 1)) x ∧ 0 < x - (↑r : ℝ) / (↑d : ℝ) ∧ x - (↑r : ℝ) / (↑d : ℝ) = ((↑(d * m + r) : ℝ) / (↑d : ℝ) + 1 / ((↑b : ℝ) - 1)) / (↑b : ℝ) ^ j ∧ x - (↑r : ℝ) / (↑d : ℝ) ≤ (1 + ((↑d : ℝ) - 1) ^ 2 / (↑b : ℝ) ^ j) / (((↑b : ℝ) - 1) * (↑d : ℝ) ^ 2)"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.exists_zeroless_multiple",
+      "statement": "∀ (b n : ℕ), 2 ≤ b → 1 ≤ n → ¬b ∣ n → ∃ (k : ℕ), ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k ∧ (b.digits (k * n)).length ≤ n",
+      "statement_sha256": "c6a8c12f971910873dbe7cdf5671505010847ebddb7af38768ae5b164aeb22b6"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+      "statement": "∀ (b n : ℕ), 2 ≤ b → b < n → ¬b ∣ n → (b.digits n).sum ≤ b - 1 → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "statement_sha256": "3668bd1df084b5bc224a83e4fa06bd989e5a4edc37025f95d6580a4a8b39c112"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.holdsC_lt_cube",
+      "statement": "∀ (b n : ℕ), 2 ≤ b → b < n → n < b ^ 3 → ¬b ∣ n → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "statement_sha256": "cc479dad3c17497e34f16f55509806ebf79d93bf0cbcbb3ebc7075dcc938e6aa"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.holdsC_of_zeroless",
+      "statement": "∀ (b n : ℕ), 2 ≤ b → b < n → ZerolessMultipleExtremalBounds.Zeroless b n → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "statement_sha256": "f8c7411438403d1470811a8d363ddfb9520e5ac6ea7f2d33c37a5ae552a61eaf"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits",
+      "statement": "∀ (b j A C : ℕ), 2 ≤ b → 1 ≤ j → 1 ≤ A → A < b → 1 ≤ C → C < b → ZerolessMultipleExtremalBounds.HoldsC b (A * b ^ j + C)",
+      "statement_sha256": "ee95699b2e671b2ce322e3939b64d43c83221d9e30017edfa12c53a809227fdd"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.repunit_family_min_mult",
+      "statement": "∀ (b j a : ℕ), 2 ≤ b → 1 ≤ j → 1 ≤ a → a < b → ZerolessMultipleExtremalBounds.IsMinZerolessMult b (a * b ^ j + 1) (ZerolessMultipleExtremalBounds.repunit b j)",
+      "statement_sha256": "fcec95c0d951b541195eeb69254007d2a27a4dc029ab7ef3ae88c8fac6d8710d"
+    },
+    {
+      "name": "ZerolessMultipleExtremalBounds.window_theorem",
+      "statement": "∀ (b n g : ℕ), 2 ≤ b → b < n → ¬b ∣ n → ZerolessMultipleExtremalBounds.WindowAdmissible b g (b.digits n) → ZerolessMultipleExtremalBounds.Zeroless b (ZerolessMultipleExtremalBounds.repunit b g * n) ∧ ZerolessMultipleExtremalBounds.HoldsC b n",
+      "statement_sha256": "31aafcd3e4dc021901f4ec125db00274ab3c2bdc1d57dd6c61d87591aec74b41"
+    }
+  ]
+}

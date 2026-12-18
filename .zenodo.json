@@ -1,0 +1,96 @@
+{
+  "title": "Repunit Bound for Zeroless Multiples",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 + Mathlib (v4.35.0) formalization establishing all 12 compared theorems of the proved core on the repunit bound for zeroless multiples (b - 1) Z_b(n) + 2 <= n (equality iff n = b^j + 1), backed by 40 audited public theorems: existence with at most n digits, exact Z_b(a*b^j + 1) = R_j, the carry-free window theorem and its four corollaries (zeroless n, b < n < b^3, two-nonzero-digit n, and digit sum <= b - 1), the exact base-2 criterion and least failure n = 11 (deduced from OEIS A165781), the base-3 least failure n = 2362 (Z_3 = 1324) and infinite family n = (3^(6t+9) + 1)/7, and the Cantor-set displacement bound on d*n = b^j + 1. The universal b >= 4 bound remains an open conjecture outside Lean. Zero sorry outside Challenge.lean, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "zeroless multiples",
+    "repunit",
+    "base-b digits",
+    "number theory",
+    "math.NT",
+    "MSC 2020: 11A63",
+    "MSC 2020: 11A07"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A165781",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2307.12859",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2411.07418",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2306.14904",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2308.07252",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.6084/m9.figshare.35306230",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/jnth.1998.2229",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1023/a:1015256809636",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s10998-009-9001-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00150517.1992.12429383",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2478/rmm-2024-0012",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s10998-014-0066-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.2019.1664219",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

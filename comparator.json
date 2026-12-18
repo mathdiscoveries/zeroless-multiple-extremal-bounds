@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZerolessMultipleExtremalBounds.exists_zeroless_multiple",
+    "ZerolessMultipleExtremalBounds.repunit_family_min_mult",
+    "ZerolessMultipleExtremalBounds.window_theorem",
+    "ZerolessMultipleExtremalBounds.holdsC_of_zeroless",
+    "ZerolessMultipleExtremalBounds.holdsC_lt_cube",
+    "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits",
+    "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+    "ZerolessMultipleExtremalBounds.base2_criterion",
+    "ZerolessMultipleExtremalBounds.base2_least_failure",
+    "ZerolessMultipleExtremalBounds.base3_least_failure",
+    "ZerolessMultipleExtremalBounds.base3_infinite_failures",
+    "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

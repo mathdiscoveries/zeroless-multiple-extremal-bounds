@@ -1,0 +1,367 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Repunit Bound for Zeroless Multiples"
+  description: >-
+    For base b >= 2 and integer n >= 1 with b not dividing n, let Z_b(n) be
+    the least k >= 1 such that k*n has no base-b digit 0, and R_j = sum_{i < j}
+    b^i. Property C(b) at n asserts (b - 1)*Z_b(n) + 2 <= n with equality iff
+    n = b^j + 1. This pure-kernel Lean 4 package proves 12 compared
+    declarations (the universal b >= 4 bound for all n > b with b not dividing
+    n remains open outside Lean): existence with <= n digits; Z_b(a*b^j + 1) =
+    R_j; the carry-free window theorem (n > b, b not dividing n) and four
+    corollaries (including b < n < b^3, b not dividing n); the base-2 order
+    criterion from OEIS A165781 (least failure n = 11 deduced);
+    base-3 least failure n = 2362 (Z_3 = 1324) and infinite family
+    (3^(6t+9) + 1)/7; and the Cantor-set displacement bound on d*n = b^j + 1. Standard axioms only.
+    Generated and checked by AI systems. No human mathematician has yet
+    refereed the proof.
+    https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11A07"]
+
+sources:
+  - title: "Repunit Bound for Zeroless Multiples"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds"
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion archive entry. Proved core formalized in pure-kernel Lean 4
+      (12 compared declarations, presented in the companion preprint as 6 core
+      theorems, 4 corollaries, and 2 propositions); universal b >= 4 bound is
+      an open conjecture outside Lean, and the base-2 least failure n = 11 is
+      deduced from the known binary sequence OEIS A165781. Generated and
+      checked by AI systems. No human mathematician has yet refereed the proof.
+  - title: "OEIS A165781: Smallest positive k such that k*(2n+1) has only 1s in binary"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A165781"
+    type: other
+    location: "https://oeis.org/A165781"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Lists base-2 values Z_2(n) for odd n, from which the base-2 least
+      failure of C(2) at n = 11 (Z_2(11) = 93) is deduced.
+  - title: "Sums of proper divisors with missing digits"
+    authors:
+      - "K. Benli"
+      - "G. Cesana"
+      - "C. Dartyge"
+      - "C. Dombrowsky"
+      - "L. Thompson"
+    id: "https://arxiv.org/abs/2307.12859"
+    type: paper
+    location: "arXiv:2307.12859 (2023)"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Abstract, Sections 1-2, and references read from arXiv PDF: surveys
+      missing-digit integers in residue classes; no bound on least zeroless
+      multiples.
+  - title: "Odd runs, digit maps and prime signatures"
+    authors:
+      - "Hannan Shoukat"
+    id: "https://doi.org/10.6084/m9.figshare.35306230"
+    type: paper
+    location: "Figshare (2026), doi:10.6084/m9.figshare.35306230"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Neighbouring result (section 4): shortest run of multiples covering every
+      base-n digit, bound n(n - 1). Digit coverage, not the least zeroless
+      multiple.
+  - title: "On arithmetic properties of integers with missing digits I: distribution in residue classes"
+    authors:
+      - "P. Erdős"
+      - "C. Mauduit"
+      - "A. Sárközy"
+    id: "https://doi.org/10.1006/jnth.1998.2229"
+    type: paper
+    location: "J. Number Theory 70 (1998), 99-120, doi:10.1006/jnth.1998.2229"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Background reference on equidistribution of missing-digit integers in
+      residue classes (consulted via zbMATH review Zbl 0923.11024; digit set
+      contains 0, no bound on the least zeroless multiple).
+  - title: "Arithmetic properties of integers with missing digits: distribution in residue classes"
+    authors:
+      - "S. Konyagin"
+    id: "https://doi.org/10.1023/a:1015256809636"
+    type: paper
+    location: "Period. Math. Hungar. 42 (2001), 145-162, doi:10.1023/a:1015256809636"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Background reference improving the Erdos-Mauduit-Sarkozy equidistribution
+      range for missing-digit integers (cited via Benli et al.,
+      arXiv:2307.12859).
+  - title: "Diviseurs des nombres ellipsephiques"
+    authors:
+      - "S. Col"
+    id: "https://doi.org/10.1007/s10998-009-9001-9"
+    type: paper
+    location: "Period. Math. Hungar. 58 (2009), 1-23, doi:10.1007/s10998-009-9001-9"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Background reference on moments of the generating series of ellipsephic
+      numbers (consulted via zbMATH review Zbl 1199.11043).
+  - title: "Sur les entiers ellipséphiques: somme des chiffres et répartition dans les classes de congruence"
+    authors:
+      - "K. Aloui"
+    id: "https://doi.org/10.1007/s10998-014-0066-8"
+    type: paper
+    location: "Period. Math. Hungar. 70 (2015), no. 2, 171-208, doi:10.1007/s10998-014-0066-8"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Background reference on digit sums and congruence-class distribution of
+      ellipsephic integers (bibliographic record verified via Crossref; no
+      bound on the least zeroless multiple).
+  - title: "Problems and Solutions (Problem 12034, proposed by G. Galperin and Y. J. Ionin, solved by M. Reid)"
+    authors:
+      - "G. A. Edgar"
+      - "D. H. Ullman"
+      - "D. B. West"
+    id: "https://doi.org/10.1080/00029890.2019.1664219"
+    type: paper
+    location: "Amer. Math. Monthly 126 (2019), no. 10, 946-954 (Problem 12034 at 950-951), doi:10.1080/00029890.2019.1664219"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Existence of multiples with restricted digits in {1, ..., b/p} (consulted
+      via J. D. Cook's 2025 secondary summary and Crossref record; the
+      consulted summary reports existence without reporting a sharp quadratic
+      bound, and the full printed solution was not read).
+  - title: "Does every number not ending with zero have a multiple without zero digits at all? (2015 Q&A mirror)"
+    authors:
+      - "Anonymous (2015 Q&A mirror; original Math.SE thread unresolved)"
+    id: "https://mathstx.blogspot.com/2015/09/recreational-mathematics-does-every.html"
+    type: web discussion
+    location: "Mirror at https://mathstx.blogspot.com/2015/09/recreational-mathematics-does-every.html (2015; original Math.SE thread unresolved)"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Read in full via the 2015 mirror (original Math.SE thread unresolved;
+      authorship and priority are not inferred from the mirror): direct decimal
+      (b = 10) proof antecedent for existence using a 2^k/5^k suffix lift and
+      repeated-block pigeonhole argument, without a stated size bound. Theorem
+      2 generalizes the lift to arbitrary bases b >= 2 and proves an explicit
+      n-digit upper bound.
+  - title: "Distribution of integers with digit restrictions via Markov chains"
+    authors:
+      - "Vicente Saavedra-Araya"
+    id: "https://arxiv.org/abs/2411.07418"
+    type: paper
+    location: "arXiv:2411.07418 (2024)"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Abstract read: necessary and sufficient condition for missing-digit
+      integers to be uniformly distributed in arithmetic progressions;
+      asymptotic distribution, no bound on the least zeroless multiple.
+  - title: "Numbers without Ones"
+    authors:
+      - "S. T. Kuhn"
+      - "A. Vogt"
+    id: "https://doi.org/10.1080/00150517.1992.12429383"
+    type: paper
+    location: "Fibonacci Quart. 30 (1992), 48-53, doi:10.1080/00150517.1992.12429383"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Read in full via OCR scan: studies multipliers avoiding digit 1 as
+      leading or trailing nonzero digit and asks for smallest multipliers; does
+      not treat digit 0 or C(b).
+  - title: "Numbers Without Ones (Revisited)"
+    authors:
+      - "S. T. Kuhn"
+    id: "https://doi.org/10.2478/rmm-2024-0012"
+    type: paper
+    location: "Recreational Math. Mag. 11 (2024), no. 19, 49-54, doi:10.2478/rmm-2024-0012"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Read in full: studies digit 1 and the Crelle pigeonhole construction; no
+      bound on the least zeroless multiple.
+  - title: "Determining Smallest Path Size of Multiplication Transducers Without a Restricted Digit Set"
+    authors:
+      - "A. Mittal"
+      - "K. Mittal"
+    id: "https://arxiv.org/abs/2306.14904"
+    type: paper
+    location: "arXiv:2306.14904 (2023)"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Read in full: automaton view of least multiples for the full digit set
+      only; restricted digit sets left to future work.
+  - title: "Representations of integers as quotients of sums of distinct powers of three"
+    authors:
+      - "Katie Anders"
+      - "Madeline Locus Dawsey"
+      - "Bruce Reznick"
+      - "Simone Sisneros-Thiry"
+    id: "https://arxiv.org/abs/2308.07252"
+    type: paper
+    location: "arXiv:2308.07252 (2023)"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Abstract read: complete description of representations for integers up to
+      364 as quotients of sums of distinct powers of three (base-3 digit set
+      {0, 1}), distinct from the zeroless digit set {1, 2}.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves all 12 compared theorems of the proved core
+    (12 of 13 listed claims; 1 of 13 is the open universal b >= 4 conjecture
+    outside Lean) in standalone pure-kernel Lean 4 + Mathlib (v4.35.0), backed
+    by 40 explicitly listed public theorems audited via #print axioms in
+    ZerolessMultipleExtremalBounds/Verify.lean. Zero sorry in Solution.lean and
+    the ZerolessMultipleExtremalBounds library outside Challenge.lean
+    (Challenge.lean intentionally holds the Palomar Comparator sorry
+    placeholders), zero native_decide, and standard axioms [propext,
+    Classical.choice, Quot.sound] only. The unrestricted universal b >= 4 bound
+    (for all n > b with b not dividing n) and separate finite computational
+    scans lie outside Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "AI systems operated by the author"
+      models: []
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud VM"
+      prompting_notes: >-
+        Generated and checked by AI systems. No human mathematician has yet
+        refereed the proof.
+    - method: agent
+      framework: "AI systems (automated statement-fidelity assessment)"
+      models: []
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud VM"
+      prompting_notes: >-
+        Automated statement-fidelity assessment comparing formal Lean theorem
+        statements and specification definitions against their informal
+        mathematical statements. No human mathematician has yet refereed the
+        proof.
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: >-
+    None on the 12 compared theorems covering the proved core (12 of 13 listed
+    claims exact in Lean; 1 of 13, the universal b >= 4 bound, is explicitly
+    unformalized outside Lean as an open conjecture). All 5 of 5 specification
+    definitions (Zeroless, IsMinZerolessMult, repunit, HoldsC,
+    WindowAdmissible) match their informal mathematical statements with zero
+    external hypotheses, 9 hypothesis-satisfiability witnesses and 1
+    parameter-domain witness valid, and 6 of 6 footguns guarded
+    (ZerolessMultipleExtremalBounds/fidelity.json).
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Mechanically checked in the Lean 4.35.0 kernel via lake build on
+    Solution.lean, ZerolessMultipleExtremalBounds,
+    ZerolessMultipleExtremalBounds/Sanity.lean, and
+    ZerolessMultipleExtremalBounds/Verify.lean (40 explicitly listed public
+    theorems, zero sorry outside Challenge.lean, zero native_decide, standard
+    axioms only), together with 9 hypothesis-satisfiability witnesses, 1
+    parameter-domain witness, and 11 affirmative/negative definition checks in
+    Sanity.lean. Independent Palomar Comparator verification and automated
+    editorial review take place in the Palomar submission pipeline after
+    submission. An automated statement-fidelity assessment recorded in
+    ZerolessMultipleExtremalBounds/fidelity.json maps 12 of 13 formal Lean
+    theorem statements (with 1 open conjecture explicitly unformalized) and 5
+    of 5 specification definitions against their informal mathematical
+    statements, together with all 9 hypothesis-satisfiability witnesses, 1
+    parameter-domain witness, and all 6 guarded arithmetic checks. No human
+    mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ZerolessMultipleExtremalBounds"
+  theorems:
+    - name: "exists_zeroless_multiple"
+      informal: >-
+        For every integer base b >= 2 and integer n >= 1 not divisible by b,
+        there exists a minimal zeroless multiplier k (IsMinZerolessMult b n k)
+        whose multiple k * n has at most n base-b digits.
+    - name: "repunit_family_min_mult"
+      informal: >-
+        For every base b >= 2, j >= 1, and 1 <= a < b, the minimal base-b
+        zeroless multiplier of a * b^j + 1 is the repunit R_j = repunit b j.
+    - name: "window_theorem"
+      informal: >-
+        For every base b >= 2, n > b not divisible by b, and window width g
+        satisfying WindowAdmissible b g (Nat.digits b n), the product
+        repunit b g * n is zeroless in base b and property C(b) holds at n.
+    - name: "holdsC_of_zeroless"
+      informal: >-
+        For every base b >= 2 and every zeroless integer n > b, property C(b)
+        holds at n.
+    - name: "holdsC_lt_cube"
+      informal: >-
+        For every base b >= 2 and every integer n with b < n < b^3 not
+        divisible by b, property C(b) holds at n.
+    - name: "holdsC_two_nonzero_digits"
+      informal: >-
+        For every base b >= 2, j >= 1, and digits 1 <= A, C < b, property C(b)
+        holds at A * b^j + C.
+    - name: "holdsC_digit_sum_le"
+      informal: >-
+        For every base b >= 2 and integer n > b not divisible by b whose
+        base-b digit sum is at most b - 1, property C(b) holds at n.
+    - name: "base2_criterion"
+      informal: >-
+        For every odd integer n >= 3 with t = orderOf (2 : ZMod n), t > 0,
+        n divides 2^t - 1, k is the minimal base-2 zeroless multiplier iff
+        k * n = 2^t - 1, and C(2) holds at n iff 2^t <= (n - 1)^2.
+    - name: "base2_least_failure"
+      informal: >-
+        In base 2, C(2) holds for every odd 2 < n < 11, fails at n = 11
+        (deduced from OEIS A165781), and Z_2(11) = 93.
+    - name: "base3_least_failure"
+      informal: >-
+        In base 3, C(3) holds for every 3 < n < 2362 not divisible by 3,
+        fails at n = 2362, and Z_3(2362) = 1324.
+    - name: "base3_infinite_failures"
+      informal: >-
+        In base 3, for every t : N, 7 * n = 3^(6t + 9) + 1 defines an integer
+        n > 3 not divisible by 3 with no base-3 zeroless multiple k * n for
+        0 < k < 7 * 3^(6t + 5), so C(3) fails at n.
+    - name: "divisor_family_cantor_gap"
+      informal: >-
+        On the divisor family d * n = b^j + 1 (b >= 2, j >= 1, d >= 2), any
+        multiplier k = d * m + r (m >= 1, 1 <= r < d) satisfying both the cap
+        (b - 1) * k + 2 <= n and k * n zeroless in base b yields a base-b
+        zeroless real x with 0 < x - r/d = (k/d + 1/(b - 1)) / b^j <=
+        (1 + (d - 1)^2 / b^j) / ((b - 1) * d^2).

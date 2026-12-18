@@ -1,0 +1,58 @@
+# Repunit Bound for Zeroless Multiples (`ZerolessMultipleExtremalBounds`)
+
+Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization establishing all 12 proved theorems, corollaries, and propositions on the repunit bound for zeroless multiples `(b - 1) Z_b(n) + 2 <= n` (equivalently `M_b(n) <= n(n - 2)/(b - 1)`), sharp at `n = b^j + 1`.
+
+> **Disclosure:** Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
+
+## Scope and Context
+
+For an integer base `b >= 2` and positive integer `n` not divisible by `b`, let `Z_b(n)` be the least positive integer `k` such that `k * n` has no digit `0` in base `b`, and let `R_j = sum_{i < j} b^i` be the base-`b` repunit of length `j`. Property `C(b)` at `n` asserts `(b - 1) Z_b(n) + 2 <= n` with equality if and only if `n = b^j + 1` for some `j >= 1`. The universal `b >= 4` bound for all `n > b` with `b` not dividing `n` is an open conjecture (not proved in Lean or in the companion preprint), and separate finite computational scans lie outside this Lean package; all 12 numbered proved statements of the companion preprint are formalized here in pure-kernel Lean 4.
+
+## Results (12 of 12 Compared Declarations)
+
+All 12 compared declarations are specified in `Challenge.lean` and proved unconditionally in `Solution.lean` / `ZerolessMultipleExtremalBounds` (`comparator.json`). In `fidelity.json` all 12 compared declarations are audited as compared package targets, whereas the companion preprint organizes them into 6 core theorems (`in_main`), 4 corollaries, and 2 propositions. Paper numbers refer to the companion preprint (with original module labels in parentheses):
+
+1. **`ZerolessMultipleExtremalBounds.exists_zeroless_multiple` (Thm. 2; module label Theorem 0):** For every `b >= 2` and `n >= 1` with `¬ b ∣ n`, there exists a minimal zeroless multiplier `k` (`IsMinZerolessMult b n k`) with `(Nat.digits b (k * n)).length <= n`.
+2. **`ZerolessMultipleExtremalBounds.repunit_family_min_mult` (Thm. 3; module label Theorem 1):** For every `b >= 2`, `j >= 1`, and `1 <= a < b`, `IsMinZerolessMult b (a * b^j + 1) (repunit b j)`.
+3. **`ZerolessMultipleExtremalBounds.window_theorem` (Thm. 4; module label Theorem 2):** For every `b >= 2`, `n > b` with `¬ b ∣ n`, and window width `g` satisfying `WindowAdmissible b g (Nat.digits b n)` (`1 <= g < (Nat.digits b n).length` and every contiguous length-`g` digit window sums in `[1, b - 1]`), `Zeroless b (repunit b g * n)` and `HoldsC b n`.
+4. **`ZerolessMultipleExtremalBounds.holdsC_of_zeroless` (Cor. 5; module label Corollary 1):** For every `b >= 2` and every base-`b` zeroless `n > b`, `HoldsC b n`.
+5. **`ZerolessMultipleExtremalBounds.holdsC_lt_cube` (Cor. 6; module label Corollary 2):** For every `b >= 2` and every `b < n < b^3` with `¬ b ∣ n`, `HoldsC b n`.
+6. **`ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits` (Cor. 7; module label Corollary 3):** For every `b >= 2`, `j >= 1`, and `1 <= A, C < b`, `HoldsC b (A * b^j + C)`.
+7. **`ZerolessMultipleExtremalBounds.holdsC_digit_sum_le` (Cor. 8; module label Corollary 4):** For every `b >= 2` and every `n > b` with `¬ b ∣ n` and `(Nat.digits b n).sum <= b - 1`, `HoldsC b n`.
+8. **`ZerolessMultipleExtremalBounds.base2_criterion` (Thm. 9; module label Theorem 3a):** For odd `n >= 3` with `t = orderOf (2 : ZMod n)`, `0 < t`, `n ∣ 2^t - 1`, `IsMinZerolessMult 2 n k <-> k * n = 2^t - 1`, and `HoldsC 2 n <-> 2^t <= (n - 1)^2`.
+9. **`ZerolessMultipleExtremalBounds.base2_least_failure` (Prop. 10; module label Theorem 3b):** `C(2)` holds for every odd `2 < n < 11`, fails at `n = 11` (deduced from OEIS A165781), and `Z_2(11) = 93`.
+10. **`ZerolessMultipleExtremalBounds.base3_least_failure` (Thm. 11; module label Theorem 4a):** `C(3)` holds for every `3 < n < 2362` with `¬ 3 ∣ n`, fails at `n = 2362`, and `Z_3(2362) = 1324`.
+11. **`ZerolessMultipleExtremalBounds.base3_infinite_failures` (Thm. 12; module label Theorem 4b):** For every `t : N`, `7 * n = 3^(6t + 9) + 1` gives an integer `n > 3` with `¬ 3 ∣ n` and no base-3 zeroless multiple `k * n` for `0 < k < 7 * 3^(6t + 5)`, so `C(3)` fails at `n`.
+12. **`ZerolessMultipleExtremalBounds.divisor_family_cantor_gap` (Prop. 13; module label Section 5 Observation):** On the divisor family `d * n = b^j + 1` (`b >= 2`, `j >= 1`, `d >= 2`), any witness `k = d * m + r` (`m >= 1`, `1 <= r < d`) under `(b - 1) * k + 2 <= n` with `Zeroless b (k * n)` yields a base-`b` zeroless real `x = sum_{i >= 0} digit(i) / b^(i+1)` with `0 < x - r/d = (k/d + 1/(b - 1)) / b^j <= (1 + (d - 1)^2 / b^j) / ((b - 1) * d^2)`.
+
+## Definition Totalization and Scope Notes
+
+- `Zeroless b m` requires `0 < m` explicitly so `Nat.digits b 0 = []` cannot vacuously pass `0 ∉ Nat.digits b m`.
+- `repunit b j := sum_{i < j} b^i` avoids integer division `(b^j - 1) / (b - 1)`.
+- Natural-number subtractions `b - 1`, `n - 1`, and `2^t - 1` are guarded by `2 <= b`, `3 <= n`, and `0 < t`, respectively, so no subtraction underflows.
+
+## Prior Work and Antecedents
+
+The repunit bound `C(b)` for `b >= 3`, its equality family `n = b^j + 1`, the `n < b^3` theorem, and the base-3 failure classifications (`n = 2362` and `n = (3^(6t+9) + 1)/7`) were not found in the searches logged in the companion archive at [mathdiscoveries.org/results/zeroless-multiple-extremal-bounds](https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds); the base-2 first failure `n = 11` (`Z_2(11) = 93`) is deduced from the known binary sequence OEIS A165781. Related prior work includes:
+
+- **Existence of digit-restricted multiples and decimal proof antecedent:** Anonymous (2015 Q&A mirror; original Math.SE thread unresolved), witnessed in full via [mirror](https://mathstx.blogspot.com/2015/09/recreational-mathematics-does-every.html) (authorship and priority not inferred from the mirror): direct base-`10` existence proof antecedent using a `2^k/5^k` suffix lift and repeated-block pigeonhole argument without a stated size bound, generalized in `exists_zeroless_multiple` to arbitrary bases `b >= 2` with an explicit `n`-digit bound; G. A. Edgar, D. H. Ullman, and D. B. West (eds.), *Problems and Solutions* — Problem 12034, proposed by G. Galperin and Y. J. Ionin, solved by M. Reid, *Amer. Math. Monthly* **126** (2019), no. 10, 946–954 (Problem 12034 at 950–951; [`doi:10.1080/00029890.2019.1664219`](https://doi.org/10.1080/00029890.2019.1664219); consulted via J. D. Cook's 2025 secondary summary and Crossref record; the consulted summary reports existence of multiples using digits `1..b/p` without reporting a sharp quadratic size bound, and the printed solution was not read); **OEIS [A165781](https://oeis.org/A165781)** (base-2 least zeroless multipliers for odd `n`).
+- **Neighbouring digit-coverage result (not least zeroless multiple):** H. Shoukat (2026), *"Odd runs, digit maps and prime signatures"*, Figshare ([`doi:10.6084/m9.figshare.35306230`](https://doi.org/10.6084/m9.figshare.35306230), section 4: shortest run of multiples covering every base-`n` digit, bound `n(n - 1)` — digit coverage, not the least zeroless multiple).
+- **Forbidden-digit multiples and equidistribution in residue classes:** P. Erdős, C. Mauduit, and A. Sárközy (1998), *On arithmetic properties of integers with missing digits I: distribution in residue classes*, *J. Number Theory* **70**, 99–120 ([`doi:10.1006/jnth.1998.2229`](https://doi.org/10.1006/jnth.1998.2229); consulted via zbMATH review Zbl 0923.11024); S. Konyagin (2001), *Arithmetic properties of integers with missing digits: distribution in residue classes*, *Period. Math. Hungar.* **42**, 145–162 ([`doi:10.1023/a:1015256809636`](https://doi.org/10.1023/a:1015256809636); background equidistribution improvement cited via Benli et al.); S. Col (2009), *Diviseurs des nombres ellipsephiques*, *Period. Math. Hungar.* **58**, 1–23 ([`doi:10.1007/s10998-009-9001-9`](https://doi.org/10.1007/s10998-009-9001-9); consulted via zbMATH review Zbl 1199.11043); K. Aloui (2015), *Sur les entiers ellipséphiques: somme des chiffres et répartition dans les classes de congruence*, *Period. Math. Hungar.* **70**, no. 2, 171–208 ([`doi:10.1007/s10998-014-0066-8`](https://doi.org/10.1007/s10998-014-0066-8); bibliographic metadata verified via Crossref; asymptotic equidistribution, no bound on the least zeroless multiple); V. Saavedra-Araya (2024), *Distribution of integers with digit restrictions via Markov chains* ([arXiv:2411.07418](https://arxiv.org/abs/2411.07418); abstract read: asymptotic distribution in arithmetic progressions, no bound on the least zeroless multiple); K. Benli, G. Cesana, C. Dartyge, C. Dombrowsky, and L. Thompson (2023), *Sums of proper divisors with missing digits* ([arXiv:2307.12859](https://arxiv.org/abs/2307.12859); abstract and survey sections read).
+- **Numbers without a given digit:** S. T. Kuhn and A. Vogt (1992), *Numbers without Ones*, *Fibonacci Quart.* **30**, 48–53 ([`doi:10.1080/00150517.1992.12429383`](https://doi.org/10.1080/00150517.1992.12429383); read in full via OCR scan: multipliers avoiding digit `1` as leading or trailing nonzero digit); S. T. Kuhn (2024), *Numbers Without Ones (Revisited)*, *Recreational Math. Mag.* **11** (2024), no. 19, 49–54 ([`doi:10.2478/rmm-2024-0012`](https://doi.org/10.2478/rmm-2024-0012); read in full: digit `1` and the Crelle pigeonhole construction, no bound on the least zeroless multiple).
+- **Multiplication transducers and restricted-digit quotients:** A. Mittal and K. Mittal (2023), *Determining Smallest Path Size of Multiplication Transducers Without a Restricted Digit Set* ([arXiv:2306.14904](https://arxiv.org/abs/2306.14904); read in full: full digit set only); K. Anders, M. L. Dawsey, B. Reznick, and S. Sisneros-Thiry (2023), *Representations of integers as quotients of sums of distinct powers of three* ([arXiv:2308.07252](https://arxiv.org/abs/2308.07252); abstract read: complete description for integers up to `364` with base-3 digit set `{0, 1}`).
+
+## Verification
+
+`Challenge.lean` contains intentional `sorry` specification placeholders for the Palomar Comparator interface (`comparator.json`). All `12` compared theorem proofs in `Solution.lean`, all public library theorems in `ZerolessMultipleExtremalBounds/Verify.lean`, and all witness/definition tests in `ZerolessMultipleExtremalBounds/Sanity.lean` build with zero `sorry`, zero `native_decide`, and Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+
+### Replay commands
+
+```
+lake exe cache get
+lake build
+lake env lean ZerolessMultipleExtremalBounds/Verify.lean
+lake env lean ZerolessMultipleExtremalBounds/Sanity.lean
+lake comparator --inadvisably-no-sandbox --config comparator.json
+```
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.

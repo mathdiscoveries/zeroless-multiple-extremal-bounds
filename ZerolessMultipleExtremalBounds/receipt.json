@@ -1,0 +1,1066 @@
+{
+  "status": "PASS",
+  "verify_file": "ZerolessMultipleExtremalBounds/Verify.lean",
+  "print_axioms_statements": 40,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 28,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.HoldsC",
+      "snippet": "∃ k, IsMinZerolessMult b n k ∧ (b - 1) * k + 2 ≤ n ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 33,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+      "snippet": "∀ i, i + g ≤ ds.length → 1 ≤ ((ds.drop i).take g).sum ∧ ((ds.drop i).take g).sum ≤ b - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 59,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.base2_criterion",
+      "snippet": "0 < t ∧ n ∣ 2 ^ t - 1 ∧ (∀ k, IsMinZerolessMult 2 n k ↔ k * n = 2 ^ t - 1) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 76,
+      "kind": "division_operator",
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "snippet": "HasSum (fun i => (digit i : ℝ) / (b : ℝ) ^ (i + 1)) x ∧ 0 < x - (r : ℝ) / d ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 74,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "snippet": "(hcap : (b - 1) * (d * m + r) + 2 ≤ n) (hz : Zeroless b ((d * m + r) * n)) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 55,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+      "snippet": "(hsum : (Nat.digits b n).sum ≤ b - 1) : HoldsC b n",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 13,
+    "exact_lean_claims": 12,
+    "lean_coverage_pct": 92.3,
+    "counts_by_fidelity": {
+      "exact": 12,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 1
+    },
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "conjecture_universal_b_ge_4",
+        "fidelity": "unformalized",
+        "outside_lean_class": "registered_open_problem",
+        "outside_lean_barrier": "Open conjecture for unrestricted b >= 4 and n >= b^3 outside the carry-free bridging regime; NOT proved in the manuscript or in Lean. Larger finite computational censuses lie outside this Lean formalization."
+      }
+    ]
+  },
+  "target": "ZerolessMultipleExtremalBounds",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ZerolessMultipleExtremalBounds/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "e5d0f92f769ec73ca86cfc5df9bf7e808b2e38b4445534092efb1b546c91c5cc",
+  "per_file_sha256": {
+    "ZerolessMultipleExtremalBounds.lean": "10b200cb2a49549a8190d49b5f9875f833162cd17e9e2372f79b15608f482138",
+    "ZerolessMultipleExtremalBounds/Base2.lean": "ca9950129539a6613b62617193c0b6b7894c6b5de7e2f44b319fe320a6476d7f",
+    "ZerolessMultipleExtremalBounds/Base3.lean": "89205da35aed6edda506a7f0c7896431b3d18555b5d264b1d5c1adde82a235dd",
+    "ZerolessMultipleExtremalBounds/Base3Witness.lean": "6b9b70701c80845665a9d7037c010ea79d483e1d30763bbcc5127d982bfd01c1",
+    "ZerolessMultipleExtremalBounds/Defs.lean": "735a70dee14b9347401bc851d5ccd9717cce553244002accff47edd8bbbe6097",
+    "ZerolessMultipleExtremalBounds/Existence.lean": "b5927a5fda59079c5e454937648a6c015f1e467f01ab96b8eaf03e2fdee06c34",
+    "ZerolessMultipleExtremalBounds/Observation.lean": "8958f61c746b686fd09d8cbbcb237d7571fef765f00c863d78ee87032467810c",
+    "ZerolessMultipleExtremalBounds/RepunitAndWindow.lean": "cce9fc426e5af56dfa41b51e919cb796f5da20643e91fcc438dbde6279d9432d",
+    "ZerolessMultipleExtremalBounds/Sanity.lean": "1e00275d6ecb7f27d13819b4f977112d321c3ad53cd55d2ee16a65e8a3c1d8c1",
+    "ZerolessMultipleExtremalBounds/Verify.lean": "6c7caa0e39429bfda33f03f8a4238a16e61ba8318f1257c46bf2cd2614eec714"
+  },
+  "inputs_sha256": {
+    "ZerolessMultipleExtremalBounds/Verify.lean": "6c7caa0e39429bfda33f03f8a4238a16e61ba8318f1257c46bf2cd2614eec714",
+    "ZerolessMultipleExtremalBounds.lean": "10b200cb2a49549a8190d49b5f9875f833162cd17e9e2372f79b15608f482138",
+    "ZerolessMultipleExtremalBounds/Base2.lean": "ca9950129539a6613b62617193c0b6b7894c6b5de7e2f44b319fe320a6476d7f",
+    "ZerolessMultipleExtremalBounds/Base3.lean": "89205da35aed6edda506a7f0c7896431b3d18555b5d264b1d5c1adde82a235dd",
+    "ZerolessMultipleExtremalBounds/Base3Witness.lean": "6b9b70701c80845665a9d7037c010ea79d483e1d30763bbcc5127d982bfd01c1",
+    "ZerolessMultipleExtremalBounds/Defs.lean": "735a70dee14b9347401bc851d5ccd9717cce553244002accff47edd8bbbe6097",
+    "ZerolessMultipleExtremalBounds/Existence.lean": "b5927a5fda59079c5e454937648a6c015f1e467f01ab96b8eaf03e2fdee06c34",
+    "ZerolessMultipleExtremalBounds/Observation.lean": "8958f61c746b686fd09d8cbbcb237d7571fef765f00c863d78ee87032467810c",
+    "ZerolessMultipleExtremalBounds/RepunitAndWindow.lean": "cce9fc426e5af56dfa41b51e919cb796f5da20643e91fcc438dbde6279d9432d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ffa81034739a98c50dec5fc3e4beae289f6ad8275a8cdc3400b1d08b659b76e4"
+  },
+  "per_file_code_signatures": {
+    "ZerolessMultipleExtremalBounds.lean": {
+      "code_sha256": "2a853ffb24eca3c7322e77305292eeae725f8d39698c2031be7931c77063193d",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Base2.lean": {
+      "code_sha256": "7452c77d2427e445f6154bb0d7afa4a253fa5289a09685324cce598b29148cab",
+      "code_lines": 178,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Base3.lean": {
+      "code_sha256": "00b7c44b52a5e08c468c69b6e55baa0cf73ce81503929cf25c29b7a20b2f0a05",
+      "code_lines": 468,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "mod_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Base3Witness.lean": {
+      "code_sha256": "4dbcca86273dab5959819ac29700f66ca13adabfd588f1b42589c9b04d4f48fa",
+      "code_lines": 149,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Defs.lean": {
+      "code_sha256": "e7b7e127f4065e69ade3feeed5701da7b202d45512c42d4cf570ef960f91431c",
+      "code_lines": 246,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Existence.lean": {
+      "code_sha256": "c9a18e137b81ce0c8b952fd49979ace78d08f91faf4230b8535187f42d551a7a",
+      "code_lines": 243,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Observation.lean": {
+      "code_sha256": "1d85b47d091eef68c38933d4c481ae5ef2b5df6bc3d947adf891e94189e1a3c8",
+      "code_lines": 185,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/RepunitAndWindow.lean": {
+      "code_sha256": "9e86da63554c0e58977fdc35f4036eac68d3b17354a65dd4faca0fdc2fdc3310",
+      "code_lines": 418,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Sanity.lean": {
+      "code_sha256": "264671b16d8e55e81f40ea84060901ce40b808870c452126ff2efff8efa8f7b0",
+      "code_lines": 90,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZerolessMultipleExtremalBounds/Verify.lean": {
+      "code_sha256": "161ed2f7241817c0134412428782863a11431c0f12d4323637119acc64936c43",
+      "code_lines": 42,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ffa81034739a98c50dec5fc3e4beae289f6ad8275a8cdc3400b1d08b659b76e4",
+    "lakefile.toml": "76a11cba39ac6a12e76b68f1875d90c998924955564ce8dbb00cdf03bbf0d86d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult_nonvacuous",
+      "ZerolessMultipleExtremalBounds.base2_criterion_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_zeroless_85_base4_true",
+      "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_4_2_17",
+      "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_false_zero_run",
+      "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_not_4",
+      "ZerolessMultipleExtremalBounds.sanity_not_holdsC_2_11",
+      "ZerolessMultipleExtremalBounds.sanity_zeroless_17_base4_false",
+      "ZerolessMultipleExtremalBounds.window_theorem_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_5",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless_nonvacuous",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube_nonvacuous",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap_nonvacuous",
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_holdsC_4_17",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_repunit_4_2_ne_4",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_repunit_4_2",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures_nonvacuous",
+      "ZerolessMultipleExtremalBounds.sanity_zeroless_zero_false"
+    ],
+    "nonvacuous_witnesses": 9,
+    "positive_tests": 5,
+    "negative_tests": 6,
+    "errors": []
+  },
+  "declarations_verified": 40,
+  "axioms_stdout_sha256": "43cd2b26af30b36db4f4ccc51409a23872496392c46604e9639c6b3cf14db953",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ZerolessMultipleExtremalBounds.repunit_zero": "∀ (b : Nat), Eq (ZerolessMultipleExtremalBounds.repunit b 0) 0",
+      "ZerolessMultipleExtremalBounds.repunit_succ": "∀ (b j : Nat),   Eq (ZerolessMultipleExtremalBounds.repunit b (instHAdd.hAdd j 1))     (instHAdd.hAdd (ZerolessMultipleExtremalBounds.repunit b j) (instHPow.hPow b j))",
+      "ZerolessMultipleExtremalBounds.repunit_succ'": "∀ (b j : Nat),   Eq (ZerolessMultipleExtremalBounds.repunit b (instHAdd.hAdd j 1))     (instHAdd.hAdd 1 (instHMul.hMul b (ZerolessMultipleExtremalBounds.repunit b j)))",
+      "ZerolessMultipleExtremalBounds.repunit_pos": "∀ (b j : Nat), instLENat.le 1 j → instLTNat.lt 0 (ZerolessMultipleExtremalBounds.repunit b j)",
+      "ZerolessMultipleExtremalBounds.mul_sub_one_repunit": "∀ (b j : Nat),   instLENat.le 1 b →     Eq (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b 1) (ZerolessMultipleExtremalBounds.repunit b j)) 1)       (instHPow.hPow b j)",
+      "ZerolessMultipleExtremalBounds.repunit_lt_pow": "∀ (b j : Nat), instLENat.le 2 b → instLTNat.lt (ZerolessMultipleExtremalBounds.repunit b j) (instHPow.hPow b j)",
+      "ZerolessMultipleExtremalBounds.repunit_mono": "∀ (b : Nat) {i j : Nat},   instLENat.le i j →     instLENat.le (ZerolessMultipleExtremalBounds.repunit b i) (ZerolessMultipleExtremalBounds.repunit b j)",
+      "ZerolessMultipleExtremalBounds.ofDigits_append": "∀ (b : Nat) (l₁ l₂ : List Nat),   Eq (Nat.ofDigits b (instHAppendOfAppend.hAppend l₁ l₂))     (instHAdd.hAdd (Nat.ofDigits b l₁) (instHMul.hMul (instHPow.hPow b l₁.length) (Nat.ofDigits b l₂)))",
+      "ZerolessMultipleExtremalBounds.ofDigits_replicate": "∀ (b j d : Nat), Eq (Nat.ofDigits b (List.replicate j d)) (instHMul.hMul d (ZerolessMultipleExtremalBounds.repunit b j))",
+      "ZerolessMultipleExtremalBounds.ofDigits_pos_of_all_pos": "∀ (b : Nat) (l : List Nat),   Ne l List.nil → (∀ (d : Nat), List.instMembership.mem l d → instLENat.le 1 d) → instLTNat.lt 0 (Nat.ofDigits b l)",
+      "ZerolessMultipleExtremalBounds.ofDigits_lt_pow_length": "∀ (b : Nat) (l : List Nat),   (∀ (d : Nat), List.instMembership.mem l d → instLTNat.lt d b) →     instLTNat.lt (Nat.ofDigits b l) (instHPow.hPow b l.length)",
+      "ZerolessMultipleExtremalBounds.lt_pow_digits_length": "∀ {b m : Nat}, instLENat.le 2 b → instLTNat.lt m (instHPow.hPow b (b.digits m).length)",
+      "ZerolessMultipleExtremalBounds.zeroless_of_ofDigits": "∀ {b : Nat},   instLENat.le 2 b →     ∀ {l : List Nat},       Ne l List.nil →         (∀ (d : Nat), List.instMembership.mem l d → And (instLENat.le 1 d) (instLTNat.lt d b)) →           And (ZerolessMultipleExtremalBounds.Zeroless b (Nat.ofDigits b l)) (Eq (b.digits (Nat.ofDigits b l)) l)",
+      "ZerolessMultipleExtremalBounds.digits_mul_repunit": "∀ {b j a : Nat},   instLENat.le 2 b →     instLENat.le 1 j →       instLENat.le 1 a →         instLTNat.lt a b →           Eq (b.digits (instHMul.hMul a (ZerolessMultipleExtremalBounds.repunit b j))) (List.replicate j a)",
+      "ZerolessMultipleExtremalBounds.digits_length_le_of_lt_pow": "∀ {b j x : Nat}, instLENat.le 2 b → instLTNat.lt x (instHPow.hPow b j) → instLENat.le (b.digits x).length j",
+      "ZerolessMultipleExtremalBounds.paddedDigits_length": "∀ {b j x : Nat},   instLENat.le 2 b →     instLTNat.lt x (instHPow.hPow b j) → Eq (ZerolessMultipleExtremalBounds.paddedDigits b j x).length j",
+      "ZerolessMultipleExtremalBounds.paddedDigits_lt": "∀ {b j x : Nat},   instLENat.le 2 b →     ∀ (d : Nat), List.instMembership.mem (ZerolessMultipleExtremalBounds.paddedDigits b j x) d → instLTNat.lt d b",
+      "ZerolessMultipleExtremalBounds.ofDigits_paddedDigits": "∀ {b j x : Nat}, Eq (Nat.ofDigits b (ZerolessMultipleExtremalBounds.paddedDigits b j x)) x",
+      "ZerolessMultipleExtremalBounds.digits_getElem_eq_div_mod": "∀ {b : Nat},   instLENat.le 2 b →     ∀ (i x : Nat) (hi : instLTNat.lt i (b.digits x).length),       Eq (List.instGetElemNatLtLength.getElem (b.digits x) i hi) (instHMod.hMod (instHDiv.hDiv x (instHPow.hPow b i)) b)",
+      "ZerolessMultipleExtremalBounds.paddedDigits_getElem_eq_div_mod": "∀ {b j x i : Nat} (hb : instLENat.le 2 b) (hx : instLTNat.lt x (instHPow.hPow b j)) (hi : instLTNat.lt i j),   Eq (List.instGetElemNatLtLength.getElem (ZerolessMultipleExtremalBounds.paddedDigits b j x) i ⋯)     (instHMod.hMod (instHDiv.hDiv x (instHPow.hPow b i)) b)",
+      "ZerolessMultipleExtremalBounds.digits_block_concat": "∀ {b j x q : Nat},   instLENat.le 2 b →     instLTNat.lt x (instHPow.hPow b j) →       instLTNat.lt 0 q →         Eq (b.digits (instHAdd.hAdd x (instHMul.hMul (instHPow.hPow b j) q)))           (instHAppendOfAppend.hAppend (ZerolessMultipleExtremalBounds.paddedDigits b j x) (b.digits q))",
+      "ZerolessMultipleExtremalBounds.ofDigits_ge_repunit_of_all_pos": "∀ {b : Nat} {l : List Nat},   (∀ (d : Nat), List.instMembership.mem l d → instLENat.le 1 d) →     instLENat.le (ZerolessMultipleExtremalBounds.repunit b l.length) (Nat.ofDigits b l)",
+      "ZerolessMultipleExtremalBounds.zeroless_imp_not_dvd": "∀ {b m : Nat}, instLENat.le 2 b → ZerolessMultipleExtremalBounds.Zeroless b m → Not (Nat.instDvd.dvd b m)",
+      "ZerolessMultipleExtremalBounds.isMinZerolessMult_unique": "∀ {b n k₁ k₂ : Nat},   ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k₁ →     ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k₂ → Eq k₁ k₂",
+      "ZerolessMultipleExtremalBounds.exists_min_of_exists_zeroless": "∀ {b n : Nat},   (Exists fun k => And (instLTNat.lt 0 k) (ZerolessMultipleExtremalBounds.Zeroless b (instHMul.hMul k n))) →     Exists fun k => ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k",
+      "ZerolessMultipleExtremalBounds.holdsC_of_strict_witness": "∀ {b n k : Nat},   instLTNat.lt 0 k →     ZerolessMultipleExtremalBounds.Zeroless b (instHMul.hMul k n) →       instLTNat.lt (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b 1) k) 2) n →         (∀ (j : Nat), instLENat.le 1 j → Ne n (instHAdd.hAdd (instHPow.hPow b j) 1)) →           ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": "∀ (b n : Nat),   instLENat.le 2 b →     instLENat.le 1 n →       Not (Nat.instDvd.dvd b n) →         Exists fun k =>           And (ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k)             (instLENat.le (b.digits (instHMul.hMul k n)).length n)",
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": "∀ (b j a : Nat),   instLENat.le 2 b →     instLENat.le 1 j →       instLENat.le 1 a →         instLTNat.lt a b →           ZerolessMultipleExtremalBounds.IsMinZerolessMult b (instHAdd.hAdd (instHMul.hMul a (instHPow.hPow b j)) 1)             (ZerolessMultipleExtremalBounds.repunit b j)",
+      "ZerolessMultipleExtremalBounds.window_theorem": "∀ (b n g : Nat),   instLENat.le 2 b →     instLTNat.lt b n →       Not (Nat.instDvd.dvd b n) →         ZerolessMultipleExtremalBounds.WindowAdmissible b g (b.digits n) →           And (ZerolessMultipleExtremalBounds.Zeroless b (instHMul.hMul (ZerolessMultipleExtremalBounds.repunit b g) n))             (ZerolessMultipleExtremalBounds.HoldsC b n)",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": "∀ (b n : Nat),   instLENat.le 2 b →     instLTNat.lt b n → ZerolessMultipleExtremalBounds.Zeroless b n → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": "∀ (b n : Nat),   instLENat.le 2 b →     instLTNat.lt b n →       instLTNat.lt n (instHPow.hPow b 3) → Not (Nat.instDvd.dvd b n) → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": "∀ (b j A C : Nat),   instLENat.le 2 b →     instLENat.le 1 j →       instLENat.le 1 A →         instLTNat.lt A b →           instLENat.le 1 C →             instLTNat.lt C b →               ZerolessMultipleExtremalBounds.HoldsC b (instHAdd.hAdd (instHMul.hMul A (instHPow.hPow b j)) C)",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": "∀ (b n : Nat),   instLENat.le 2 b →     instLTNat.lt b n →       Not (Nat.instDvd.dvd b n) →         instLENat.le (b.digits n).sum (instHSub.hSub b 1) → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.zeroless_base2_iff": "∀ (m : Nat),   Iff (ZerolessMultipleExtremalBounds.Zeroless 2 m)     (Exists fun r => And (instLENat.le 1 r) (Eq m (instHSub.hSub (instHPow.hPow 2 r) 1)))",
+      "ZerolessMultipleExtremalBounds.base2_criterion": "∀ (n : Nat),   instLENat.le 3 n →     Not (Nat.instDvd.dvd 2 n) →       have t := orderOf 2;       And (instLTNat.lt 0 t)         (And (Nat.instDvd.dvd n (instHSub.hSub (instHPow.hPow 2 t) 1))           (And             (∀ (k : Nat),               Iff (ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 n k)                 (Eq (instHMul.hMul k n) (instHSub.hSub (instHPow.hPow 2 t) 1)))             (Iff (ZerolessMultipleExtremalBounds.HoldsC 2 n)               (instLENat.le (instHPow.hPow 2 t) (instHPow.hPow (instHSub.hSub n 1) 2)))))",
+      "ZerolessMultipleExtremalBounds.base2_least_failure": "And   (∀ (n : Nat),     instLTNat.lt 2 n → instLTNat.lt n 11 → Not (Nat.instDvd.dvd 2 n) → ZerolessMultipleExtremalBounds.HoldsC 2 n)   (And (Not (ZerolessMultipleExtremalBounds.HoldsC 2 11)) (ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 11 93))",
+      "ZerolessMultipleExtremalBounds.isZeroless3Aux_iff": "∀ (f m : Nat),   instLTNat.lt m (instHPow.hPow 3 f) →     Iff (Eq (ZerolessMultipleExtremalBounds.isZeroless3Aux f m) Bool.true) (ZerolessMultipleExtremalBounds.Zeroless 3 m)",
+      "ZerolessMultipleExtremalBounds.base3_least_failure": "And   (∀ (n : Nat),     instLTNat.lt 3 n → instLTNat.lt n 2362 → Not (Nat.instDvd.dvd 3 n) → ZerolessMultipleExtremalBounds.HoldsC 3 n)   (And (Not (ZerolessMultipleExtremalBounds.HoldsC 3 2362))     (ZerolessMultipleExtremalBounds.IsMinZerolessMult 3 2362 1324))",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": "∀ (t : Nat),   Exists fun n =>     And (Eq (instHMul.hMul 7 n) (instHAdd.hAdd (instHPow.hPow 3 (instHAdd.hAdd (instHMul.hMul 6 t) 9)) 1))       (And (instLTNat.lt 3 n)         (And (Not (Nat.instDvd.dvd 3 n))           (And             (∀ (k : Nat),               instLTNat.lt 0 k →                 instLTNat.lt k (instHMul.hMul 7 (instHPow.hPow 3 (instHAdd.hAdd (instHMul.hMul 6 t) 5))) →                   Not (ZerolessMultipleExtremalBounds.Zeroless 3 (instHMul.hMul k n)))             (Not (ZerolessMultipleExtremalBounds.HoldsC 3 n)))))",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": "∀ (b j d n m r : Nat),   instLENat.le 2 b →     instLENat.le 1 j →       instLENat.le 2 d →         Eq (instHMul.hMul d n) (instHAdd.hAdd (instHPow.hPow b j) 1) →           instLENat.le 1 m →             instLENat.le 1 r →               instLTNat.lt r d →                 instLENat.le (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b 1) (instHAdd.hAdd (instHMul.hMul d m) r)) 2)                     n →                   ZerolessMultipleExtremalBounds.Zeroless b (instHMul.hMul (instHAdd.hAdd (instHMul.hMul d m) r) n) →                     Exists fun digit =>                       Exists fun x =>                         And (∀ (i : Nat), And (instLENat.le 1 (digit i)) (instLTNat.lt (digit i) b))                           (And                             (HasSum (fun i => instHDiv.hDiv (digit i).cast (instHPow.hPow b.cast (instHAdd.hAdd i 1)))                               x)                             (And (Real.instLT.lt 0 (instHSub.hSub x (instHDiv.hDiv r.cast d.cast)))                               (And                                 (Eq (instHSub.hSub x (instHDiv.hDiv r.cast d.cast))                                   (instHDiv.hDiv                                     (instHAdd.hAdd (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul d m) r).cast d.cast)                                       (instHDiv.hDiv 1 (instHSub.hSub b.cast 1)))                                     (instHPow.hPow b.cast j)))                                 (Real.instLE.le (instHSub.hSub x (instHDiv.hDiv r.cast d.cast))                                   (instHDiv.hDiv                                     (instHAdd.hAdd 1                                       (instHDiv.hDiv (instHPow.hPow (instHSub.hSub d.cast 1) 2)                                         (instHPow.hPow b.cast j)))                                     (instHMul.hMul (instHSub.hSub b.cast 1) (instHPow.hPow d.cast 2)))))))"
+    },
+    "verify_axiom_queries_count": 40,
+    "trusted_definition_surface": [
+      "ZerolessMultipleExtremalBounds.HoldsC (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.IsMinZerolessMult (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.WindowAdmissible (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.Zeroless (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.isZeroless3Aux (ZerolessMultipleExtremalBounds.Base3)",
+      "ZerolessMultipleExtremalBounds.isZeroless3Aux._f (ZerolessMultipleExtremalBounds.Base3)",
+      "ZerolessMultipleExtremalBounds.isZeroless3Aux.match_1 (ZerolessMultipleExtremalBounds.Base3)",
+      "ZerolessMultipleExtremalBounds.paddedDigits (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.paddedDigits_getElem_eq_div_mod._proof_1 (ZerolessMultipleExtremalBounds.Defs)",
+      "ZerolessMultipleExtremalBounds.repunit (ZerolessMultipleExtremalBounds.Defs)"
+    ],
+    "custom_definition_count": 10,
+    "spec_comparator_checked": 17,
+    "spec_comparator_theorems_checked": 12,
+    "spec_comparator_definitions_checked": 5,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": "∀ (b n : ℕ), 2 ≤ b → 1 ≤ n → ¬b ∣ n → ∃ (k : ℕ), ZerolessMultipleExtremalBounds.IsMinZerolessMult b n k ∧ (b.digits (k * n)).length ≤ n",
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": "∀ (b j a : ℕ), 2 ≤ b → 1 ≤ j → 1 ≤ a → a < b → ZerolessMultipleExtremalBounds.IsMinZerolessMult b (a * b ^ j + 1) (ZerolessMultipleExtremalBounds.repunit b j)",
+      "ZerolessMultipleExtremalBounds.window_theorem": "∀ (b n g : ℕ), 2 ≤ b → b < n → ¬b ∣ n → ZerolessMultipleExtremalBounds.WindowAdmissible b g (b.digits n) → ZerolessMultipleExtremalBounds.Zeroless b (ZerolessMultipleExtremalBounds.repunit b g * n) ∧ ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": "∀ (b n : ℕ), 2 ≤ b → b < n → ZerolessMultipleExtremalBounds.Zeroless b n → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": "∀ (b n : ℕ), 2 ≤ b → b < n → n < b ^ 3 → ¬b ∣ n → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": "∀ (b j A C : ℕ), 2 ≤ b → 1 ≤ j → 1 ≤ A → A < b → 1 ≤ C → C < b → ZerolessMultipleExtremalBounds.HoldsC b (A * b ^ j + C)",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": "∀ (b n : ℕ), 2 ≤ b → b < n → ¬b ∣ n → (b.digits n).sum ≤ b - 1 → ZerolessMultipleExtremalBounds.HoldsC b n",
+      "ZerolessMultipleExtremalBounds.base2_criterion": "∀ (n : ℕ),\n  3 ≤ n →\n    ¬2 ∣ n →\n      have t := orderOf 2;\n      0 < t ∧ n ∣ 2 ^ t - 1 ∧ (∀ (k : ℕ), ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 n k ↔ k * n = 2 ^ t - 1) ∧ (ZerolessMultipleExtremalBounds.HoldsC 2 n ↔ 2 ^ t ≤ (n - 1) ^ 2)",
+      "ZerolessMultipleExtremalBounds.base2_least_failure": "(∀ (n : ℕ), 2 < n → n < 11 → ¬2 ∣ n → ZerolessMultipleExtremalBounds.HoldsC 2 n) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 2 11 ∧ ZerolessMultipleExtremalBounds.IsMinZerolessMult 2 11 93",
+      "ZerolessMultipleExtremalBounds.base3_least_failure": "(∀ (n : ℕ), 3 < n → n < 2362 → ¬3 ∣ n → ZerolessMultipleExtremalBounds.HoldsC 3 n) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 3 2362 ∧ ZerolessMultipleExtremalBounds.IsMinZerolessMult 3 2362 1324",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": "∀ (t : ℕ), ∃ (n : ℕ), 7 * n = 3 ^ (6 * t + 9) + 1 ∧ 3 < n ∧ ¬3 ∣ n ∧ (∀ (k : ℕ), 0 < k → k < 7 * 3 ^ (6 * t + 5) → ¬ZerolessMultipleExtremalBounds.Zeroless 3 (k * n)) ∧ ¬ZerolessMultipleExtremalBounds.HoldsC 3 n",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": "∀ (b j d n m r : ℕ), 2 ≤ b → 1 ≤ j → 2 ≤ d → d * n = b ^ j + 1 → 1 ≤ m → 1 ≤ r → r < d → (b - 1) * (d * m + r) + 2 ≤ n → ZerolessMultipleExtremalBounds.Zeroless b ((d * m + r) * n) → ∃ (digit : ℕ → ℕ) (x : ℝ), (∀ (i : ℕ), 1 ≤ digit i ∧ digit i < b) ∧ HasSum (fun (i : ℕ) => ↑(digit i) / ↑b ^ (i + 1)) x ∧ 0 < x - ↑r / ↑d ∧ x - ↑r / ↑d = (↑(d * m + r) / ↑d + 1 / (↑b - 1)) / ↑b ^ j ∧ x - ↑r / ↑d ≤ (1 + (↑d - 1) ^ 2 / ↑b ^ j) / ((↑b - 1) * ↑d ^ 2)"
+    },
+    "statement_sha256": {
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": "c6a8c12f971910873dbe7cdf5671505010847ebddb7af38768ae5b164aeb22b6",
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": "fcec95c0d951b541195eeb69254007d2a27a4dc029ab7ef3ae88c8fac6d8710d",
+      "ZerolessMultipleExtremalBounds.window_theorem": "31aafcd3e4dc021901f4ec125db00274ab3c2bdc1d57dd6c61d87591aec74b41",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": "f8c7411438403d1470811a8d363ddfb9520e5ac6ea7f2d33c37a5ae552a61eaf",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": "cc479dad3c17497e34f16f55509806ebf79d93bf0cbcbb3ebc7075dcc938e6aa",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": "ee95699b2e671b2ce322e3939b64d43c83221d9e30017edfa12c53a809227fdd",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": "3668bd1df084b5bc224a83e4fa06bd989e5a4edc37025f95d6580a4a8b39c112",
+      "ZerolessMultipleExtremalBounds.base2_criterion": "6e5467e6fa485c1477793fc475b442fbf556cd63de0d910e59569f838a38c996",
+      "ZerolessMultipleExtremalBounds.base2_least_failure": "d31597eb5ddb237738f66d29fc2ecce8161db0f01df910a45ef12ef87d17f062",
+      "ZerolessMultipleExtremalBounds.base3_least_failure": "3a35c2469c8507e906f43a07456623a5fcc0e098cdd7d0135bff50d7a315de42",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": "20e07aeaa2f27b36c9a036f137c81603bc0b8063584b0ab53c8f3650c058c941",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": "cef7d9418774fcd2d2ea8869c9790f8f16cd3973692044a2beee9f9ef4329d89"
+    },
+    "binders": {
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": 5,
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": 7,
+      "ZerolessMultipleExtremalBounds.window_theorem": 7,
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": 5,
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": 6,
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": 10,
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": 6,
+      "ZerolessMultipleExtremalBounds.base2_criterion": 3,
+      "ZerolessMultipleExtremalBounds.base2_least_failure": 0,
+      "ZerolessMultipleExtremalBounds.base3_least_failure": 0,
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": 1,
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": 15
+    },
+    "witness_coverage": {
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": "required",
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": "required",
+      "ZerolessMultipleExtremalBounds.window_theorem": "required",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": "required",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": "required",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": "required",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": "required",
+      "ZerolessMultipleExtremalBounds.base2_criterion": "required",
+      "ZerolessMultipleExtremalBounds.base2_least_failure": "inapplicable",
+      "ZerolessMultipleExtremalBounds.base3_least_failure": "inapplicable",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": "inapplicable",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": "required"
+    },
+    "nonvacuity": {
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ n) (_ : ¬b ∣ n), True",
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": "∃ (b : ℕ) (j : ℕ) (a : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 1 ≤ a) (_ : a < b), True",
+      "ZerolessMultipleExtremalBounds.window_theorem": "∃ (b : ℕ) (n : ℕ) (g : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ¬b ∣ n) (_ : ZerolessMultipleExtremalBounds.WindowAdmissible b g (b.digits n)), True",
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ZerolessMultipleExtremalBounds.Zeroless b n), True",
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : n < b ^ 3) (_ : ¬b ∣ n), True",
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": "∃ (b : ℕ) (j : ℕ) (A : ℕ) (C : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 1 ≤ A) (_ : A < b) (_ : 1 ≤ C) (_ : C < b), True",
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ¬b ∣ n) (_ : (b.digits n).sum ≤ b - 1), True",
+      "ZerolessMultipleExtremalBounds.base2_criterion": "∃ (n : ℕ) (_ : 3 ≤ n) (_ : ¬2 ∣ n), True",
+      "ZerolessMultipleExtremalBounds.base2_least_failure": "True",
+      "ZerolessMultipleExtremalBounds.base3_least_failure": "True",
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": "∃ (t : ℕ), True",
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": "∃ (b : ℕ) (j : ℕ) (d : ℕ) (n : ℕ) (m : ℕ) (r : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 2 ≤ d) (_ : d * n = b ^ j + 1) (_ : 1 ≤ m) (_ : 1 ≤ r) (_ : r < d) (_ : (b - 1) * (d * m + r) + 2 ≤ n) (_ : ZerolessMultipleExtremalBounds.Zeroless b ((d * m + r) * n)), True"
+    },
+    "witnesses": {
+      "ZerolessMultipleExtremalBounds.base2_criterion": [
+        "ZerolessMultipleExtremalBounds.base2_criterion_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.base2_least_failure": [],
+      "ZerolessMultipleExtremalBounds.base3_infinite_failures": [],
+      "ZerolessMultipleExtremalBounds.base3_least_failure": [],
+      "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap": [
+        "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.exists_zeroless_multiple": [
+        "ZerolessMultipleExtremalBounds.exists_zeroless_multiple_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le": [
+        "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.holdsC_lt_cube": [
+        "ZerolessMultipleExtremalBounds.holdsC_lt_cube_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.holdsC_of_zeroless": [
+        "ZerolessMultipleExtremalBounds.holdsC_of_zeroless_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits": [
+        "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.repunit_family_min_mult": [
+        "ZerolessMultipleExtremalBounds.repunit_family_min_mult_nonvacuous"
+      ],
+      "ZerolessMultipleExtremalBounds.window_theorem": [
+        "ZerolessMultipleExtremalBounds.window_theorem_nonvacuous"
+      ]
+    },
+    "surface": [
+      "ZerolessMultipleExtremalBounds.IsMinZerolessMult",
+      "ZerolessMultipleExtremalBounds.Zeroless",
+      "ZerolessMultipleExtremalBounds.repunit",
+      "ZerolessMultipleExtremalBounds.HoldsC",
+      "ZerolessMultipleExtremalBounds.WindowAdmissible"
+    ],
+    "domain_model_surface": [
+      "ZerolessMultipleExtremalBounds.IsMinZerolessMult",
+      "ZerolessMultipleExtremalBounds.Zeroless",
+      "ZerolessMultipleExtremalBounds.repunit",
+      "ZerolessMultipleExtremalBounds.HoldsC",
+      "ZerolessMultipleExtremalBounds.WindowAdmissible"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZerolessMultipleExtremalBounds.HoldsC",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZerolessMultipleExtremalBounds.base2_criterion",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.repunit_family_min_mult_nonvacuous",
+        "statement": "∃ (b : ℕ) (j : ℕ) (a : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 1 ≤ a) (_ : a < b), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.base2_criterion_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 3 ≤ n) (_ : ¬2 ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.Zeroless"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_zeroless_85_base4_true",
+        "statement": "ZerolessMultipleExtremalBounds.Zeroless 4 85"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.WindowAdmissible"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_4_2_17",
+        "statement": "ZerolessMultipleExtremalBounds.WindowAdmissible 4 2 (Nat.digits 4 17)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.WindowAdmissible"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_false_zero_run",
+        "statement": "¬ZerolessMultipleExtremalBounds.WindowAdmissible 4 1 (Nat.digits 4 17)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.IsMinZerolessMult"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_not_4",
+        "statement": "¬ZerolessMultipleExtremalBounds.IsMinZerolessMult 4 17 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.HoldsC"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_not_holdsC_2_11",
+        "statement": "¬ZerolessMultipleExtremalBounds.HoldsC 2 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.Zeroless"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_zeroless_17_base4_false",
+        "statement": "¬ZerolessMultipleExtremalBounds.Zeroless 4 17"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.WindowAdmissible"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.window_theorem_nonvacuous",
+        "statement": "∃ (b : ℕ) (n : ℕ) (g : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ¬b ∣ n) (_ : ZerolessMultipleExtremalBounds.WindowAdmissible b g (b.digits n)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.IsMinZerolessMult"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_5",
+        "statement": "ZerolessMultipleExtremalBounds.IsMinZerolessMult 4 17 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.Zeroless"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.holdsC_of_zeroless_nonvacuous",
+        "statement": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ZerolessMultipleExtremalBounds.Zeroless b n), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.holdsC_lt_cube_nonvacuous",
+        "statement": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : n < b ^ 3) (_ : ¬b ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.Zeroless"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap_nonvacuous",
+        "statement": "∃ (b : ℕ) (j : ℕ) (d : ℕ) (n : ℕ) (m : ℕ) (r : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 2 ≤ d) (_ : d * n = b ^ j + 1) (_ : 1 ≤ m) (_ : 1 ≤ r) (_ : r < d) (_ : (b - 1) * (d * m + r) + 2 ≤ n) (_ : ZerolessMultipleExtremalBounds.Zeroless b ((d * m + r) * n)), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.exists_zeroless_multiple_nonvacuous",
+        "statement": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ n) (_ : ¬b ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.HoldsC"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_holdsC_4_17",
+        "statement": "ZerolessMultipleExtremalBounds.HoldsC 4 17"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits_nonvacuous",
+        "statement": "∃ (b : ℕ) (j : ℕ) (A : ℕ) (C : ℕ) (_ : 2 ≤ b) (_ : 1 ≤ j) (_ : 1 ≤ A) (_ : A < b) (_ : 1 ≤ C) (_ : C < b), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.repunit"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_repunit_4_2_ne_4",
+        "statement": "ZerolessMultipleExtremalBounds.repunit 4 2 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le_nonvacuous",
+        "statement": "∃ (b : ℕ) (n : ℕ) (_ : 2 ≤ b) (_ : b < n) (_ : ¬b ∣ n) (_ : (b.digits n).sum ≤ b - 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.repunit"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_repunit_4_2",
+        "statement": "ZerolessMultipleExtremalBounds.repunit 4 2 = 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZerolessMultipleExtremalBounds.base3_infinite_failures_nonvacuous",
+        "statement": "∃ (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZerolessMultipleExtremalBounds.Zeroless"
+        ],
+        "name": "ZerolessMultipleExtremalBounds.sanity_zeroless_zero_false",
+        "statement": "¬ZerolessMultipleExtremalBounds.Zeroless 4 0"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ZerolessMultipleExtremalBounds.sanity_holdsC_4_17",
+        "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_5",
+        "ZerolessMultipleExtremalBounds.sanity_repunit_4_2",
+        "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_4_2_17",
+        "ZerolessMultipleExtremalBounds.sanity_zeroless_85_base4_true"
+      ],
+      "negative": [
+        "ZerolessMultipleExtremalBounds.sanity_isMinZerolessMult_4_17_not_4",
+        "ZerolessMultipleExtremalBounds.sanity_not_holdsC_2_11",
+        "ZerolessMultipleExtremalBounds.sanity_repunit_4_2_ne_4",
+        "ZerolessMultipleExtremalBounds.sanity_windowAdmissible_false_zero_run",
+        "ZerolessMultipleExtremalBounds.sanity_zeroless_17_base4_false",
+        "ZerolessMultipleExtremalBounds.sanity_zeroless_zero_false"
+      ]
+    }
+  }
+}

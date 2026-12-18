@@ -1,0 +1,250 @@
+{
+  "schema_version": 2,
+  "target": "ZerolessMultipleExtremalBounds",
+  "spec_module": "Challenge",
+  "discipline": "pure-math",
+  "sources_sha256": "e5d0f92f769ec73ca86cfc5df9bf7e808b2e38b4445534092efb1b546c91c5cc",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "open_problems": [],
+  "claims": [
+    {
+      "claim_id": "theorem_0_existence",
+      "informal_statement": "For every integer base `b >= 2` and integer `n >= 1` not divisible by `b`, there exists a minimal zeroless multiplier `k` (`IsMinZerolessMult b n k`), and the resulting multiple `k * n` has at most `n` base-`b` digits.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.exists_zeroless_multiple",
+      "lean_statement_sha256": "c6a8c12f971910873dbe7cdf5671505010847ebddb7af38768ae5b164aeb22b6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, n>=1, not b|n match the claim. The consequent is an existential k with IsMinZerolessMult b n k (least positive k with k*n zeroless, matching Z_b(n)) and (Nat.digits b (k*n)).length <= n, which is literally 'k*n has at most n base-b digits'. No natural subtraction or division. The blind rendering agrees, including the n=1 case and the absence of any k<=n claim.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.exists_zeroless_multiple_nonvacuous"
+    },
+    {
+      "claim_id": "theorem_1_repunit_family",
+      "informal_statement": "For every base `b >= 2`, `j >= 1`, and `1 <= a < b`, the minimal zeroless multiplier of `a * b^j + 1` in base `b` is the repunit `R_j` (`IsMinZerolessMult b (a * b^j + 1) (repunit b j)`).",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.repunit_family_min_mult",
+      "lean_statement_sha256": "fcec95c0d951b541195eeb69254007d2a27a4dc029ab7ef3ae88c8fac6d8710d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, j>=1, 1<=a<b match. The consequent IsMinZerolessMult b (a*b^j+1) (repunit b j) is exactly 'Z_b(a*b^j+1)=R_j' with R_j the sum of b^i over i<j (no integer division). The blind rendering agrees (j=1 gives multiplier 1). Numerically consistent: repunit 4 2 = 5 is the minimal multiplier of 17 in base 4.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.repunit_family_min_mult_nonvacuous"
+    },
+    {
+      "claim_id": "theorem_2_window",
+      "informal_statement": "For every base `b >= 2`, `n > b` not divisible by `b`, and `g` with `WindowAdmissible b g (Nat.digits b n)` (so `1 <= g < L` and every `g` consecutive base-`b` digits of `n` have sum in `[1, b - 1]`), `R_g * n` is zeroless in base `b` and `C(b)` holds at `n` (both the inequality and the equality characterization `n = b^j + 1`).",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.window_theorem",
+      "lean_statement_sha256": "31aafcd3e4dc021901f4ec125db00274ab3c2bdc1d57dd6c61d87591aec74b41",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, b<n, not b|n and WindowAdmissible b g (Nat.digits b n) match the claim's '1<=g<L and every g consecutive digits sum in [1,b-1]'. Windows run over i+g<=L on the least-significant-first digit list, which is the set of all contiguous length-g blocks (the window property is orientation-independent). The b-1 cap is a natural subtraction guarded by b>=2. The consequent is the conjunction Zeroless b (repunit b g * n) and HoldsC b n; HoldsC carries both the inequality and the two-sided equality characterization, matching 'both the inequality and the equality characterization'.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.window_theorem_nonvacuous"
+    },
+    {
+      "claim_id": "corollary_1_zeroless",
+      "informal_statement": "For every base `b >= 2` and every zeroless integer `n > b`, `C(b)` holds at `n`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.holdsC_of_zeroless",
+      "lean_statement_sha256": "f8c7411438403d1470811a8d363ddfb9520e5ac6ea7f2d33c37a5ae552a61eaf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, b<n, Zeroless b n match 'every zeroless integer n>b'. Zeroless already forces n>0 and (for b>=2) not b|n, so omitting an explicit nondivisibility premise is faithful, not weaker. The consequent is HoldsC b n.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.holdsC_of_zeroless_nonvacuous"
+    },
+    {
+      "claim_id": "corollary_2_lt_cube",
+      "informal_statement": "For every base `b >= 2` and every integer `n` with `b < n < b^3` and `b` not dividing `n`, `C(b)` holds at `n`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.holdsC_lt_cube",
+      "lean_statement_sha256": "cc479dad3c17497e34f16f55509806ebf79d93bf0cbcbb3ebc7075dcc938e6aa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, b<n<b^3 (both strict) and not b|n match the claim verbatim. The consequent is HoldsC b n. Independent brute-force check found no failure of C(b) for b in 3..6 over b<n<b^3, consistent with the statement.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.holdsC_lt_cube_nonvacuous"
+    },
+    {
+      "claim_id": "corollary_3_two_nonzero_digits",
+      "informal_statement": "For every base `b >= 2`, `j >= 1`, and digits `1 <= A, C < b`, `C(b)` holds at `A * b^j + C`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits",
+      "lean_statement_sha256": "ee95699b2e671b2ce322e3939b64d43c83221d9e30017edfa12c53a809227fdd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, j>=1, 1<=A<b, 1<=C<b match. The consequent is HoldsC b (A*b^j+C). The two nonzero digits sit at positions j and 0 exactly as the claim's expression A*b^j + C states; j>=1 guarantees A*b^j+C>b and no carry between the two digits.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.holdsC_two_nonzero_digits_nonvacuous"
+    },
+    {
+      "claim_id": "corollary_4_digit_sum",
+      "informal_statement": "For every base `b >= 2` and `n > b` not divisible by `b` whose base-`b` digit sum is at most `b - 1`, `C(b)` holds at `n`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+      "lean_statement_sha256": "3668bd1df084b5bc224a83e4fa06bd989e5a4edc37025f95d6580a4a8b39c112",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, b<n, not b|n and (Nat.digits b n).sum <= b-1 match 'base-b digit sum at most b-1'. The natural subtraction b-1 is guarded by b>=2 (value >=1). The consequent is HoldsC b n.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le_nonvacuous"
+    },
+    {
+      "claim_id": "theorem_3a_base2_criterion",
+      "informal_statement": "For every odd integer `n >= 3`, letting `t = orderOf (2 : ZMod n)`, we have `t > 0`, `n` divides `2^t - 1`, `k` is the minimal base-2 zeroless multiplier of `n` iff `k * n = 2^t - 1`, and `C(2)` holds at `n` iff `2^t <= (n - 1)^2`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.base2_criterion",
+      "lean_statement_sha256": "6e5467e6fa485c1477793fc475b442fbf556cd63de0d910e59569f838a38c996",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses n>=3 and not 2|n match 'every odd integer n>=3'. t is bound to orderOf (2 : ZMod n) (the kernel packet pretty-prints the let as a nondependent have, which is definitionally the same proposition; the source ascribes ZMod n). The four conjuncts are 0<t, n | 2^t-1, for all k (IsMinZerolessMult 2 n k iff k*n = 2^t-1), and (HoldsC 2 n iff 2^t <= (n-1)^2), matching the claim one-for-one. Natural subtractions: 2^t-1 is safe since 2^t>=1 (and >=2 given t>0); n-1 is safe since n>=3. k=0 is harmless because IsMinZerolessMult requires k>0 and 0 = 2^t-1 is false for t>0. Brute-force check for the 45 odd n<200 with ord_n(2)<=22 confirmed both the multiplier identity and the criterion.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.base2_criterion_nonvacuous"
+    },
+    {
+      "claim_id": "theorem_3b_base2_least_failure",
+      "informal_statement": "In base `2`, `C(2)` holds for every odd `n` with `2 < n < 11`, fails at `n = 11` (known, OEIS A165781), and `Z_2(11) = 93`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.base2_least_failure",
+      "lean_statement_sha256": "d31597eb5ddb237738f66d29fc2ecce8161db0f01df910a45ef12ef87d17f062",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Zero-binder closed statement: (for all n, 2<n<11, odd -> HoldsC 2 n) and not HoldsC 2 11 and IsMinZerolessMult 2 11 93, matching 'C(2) holds for every odd n with 2<n<11, fails at n=11, and Z_2(11)=93'. Independently recomputed: Z_2(11)=93 and 93+2=95>11, so C(2) fails; n=3,5,7,9 all satisfy C(2)."
+    },
+    {
+      "claim_id": "theorem_4a_base3_least_failure",
+      "informal_statement": "In base `3`, `C(3)` holds for every `n` with `3 < n < 2362` not divisible by `3`, fails at `n = 2362`, and `Z_3(2362) = 1324`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.base3_least_failure",
+      "lean_statement_sha256": "3a35c2469c8507e906f43a07456623a5fcc0e098cdd7d0135bff50d7a315de42",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Zero-binder closed statement: (for all n, 3<n<2362, not 3|n -> HoldsC 3 n) and not HoldsC 3 2362 and IsMinZerolessMult 3 2362 1324, matching the claim. Independently recomputed by brute force: no n with 3<n<2362, 3 not dividing n, fails C(3); Z_3(2362)=1324 and 2*1324+2=2650>2362, so C(3) fails at 2362."
+    },
+    {
+      "claim_id": "theorem_4b_base3_infinite_failures",
+      "informal_statement": "In base `3`, for every `t : N` (putting `j = 6t + 9`, so `j >= 9` and `j = 3 (mod 6)`), `n = (3^j + 1) / 7` is an integer with `n > 3`, `3` not dividing `n`, no positive `k < 7 * 3^(6t + 5)` makes `k * n` zeroless in base `3`, and hence `C(3)` fails at `n`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.base3_infinite_failures",
+      "lean_statement_sha256": "20e07aeaa2f27b36c9a036f137c81603bc0b8063584b0ab53c8f3650c058c941",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "For every t : N the statement produces n with 7n = 3^(6t+9)+1 (the exact-integer form of n=(3^j+1)/7, avoiding truncating division), 3<n, not 3|n, no k with 0<k<7*3^(6t+5) making k*n zeroless in base 3, and not HoldsC 3 n, matching the claim conjunct by conjunct. j=6t+9 ranges over exactly the j>=9 with j=3 mod 6. Checked t=0: n=2812, no zeroless multiple below 1701, C(3) fails.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.base3_infinite_failures_nonvacuous"
+    },
+    {
+      "claim_id": "observation_cantor_gap",
+      "informal_statement": "For any `b >= 2`, `j >= 1`, `d >= 2`, `d * n = b^j + 1`, `m >= 1`, `1 <= r < d`, if `k = d * m + r` satisfies `(b - 1) * k + 2 <= n` and `k * n` is zeroless in base `b`, then there is an infinite zeroless base-`b` digit sequence (`1 <= digit i < b`) whose base-`b` real value `x = sum_{i >= 0} digit(i) / b^(i+1)` satisfies `0 < x - r/d = (k/d + 1/(b - 1)) / b^j <= (1 + (d - 1)^2 / b^j) / ((b - 1) * d^2)`.",
+      "lean_theorem": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "lean_statement_sha256": "cef7d9418774fcd2d2ea8869c9790f8f16cd3973692044a2beee9f9ef4329d89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "justification": "Hypotheses b>=2, j>=1, d>=2, d*n=b^j+1, m>=1, 1<=r<d, (b-1)*(d*m+r)+2<=n and Zeroless b ((d*m+r)*n) match the claim with k=d*m+r. The consequent gives a digit function with 1<=digit i<b for all i and a real x with HasSum (digit i / b^(i+1)) x, then 0 < x-r/d, x-r/d = (k/d + 1/(b-1))/b^j, and x-r/d <= (1+(d-1)^2/b^j)/((b-1)*d^2). The typed statement shows every division and every subtraction in the conclusion is real; all denominators (b^(i+1), d, b-1, b^j, (b-1)*d^2) are strictly positive under b,d>=2. The only natural subtraction is b-1 in the hypothesis, guarded by b>=2. Verified by hand that the upper bound is exactly the cap k<=(n-2)/(b-1) substituted into the identity, and checked the identity exactly with rationals on the witness b=4, j=5, d=5, n=205, m=1, r=2.",
+      "nonvacuous_witness": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap_nonvacuous"
+    },
+    {
+      "claim_id": "conjecture_universal_b_ge_4",
+      "is_main": false,
+      "role": "conjecture",
+      "informal_statement": "Conjecture that for every integer base `b >= 4` and every integer `n > b` not divisible by `b`, `M_b(n) <= n(n - 2)/(b - 1)` with equality iff `n = b^j + 1`. This universal `b >= 4` statement is an open conjecture and must NOT be claimed as a theorem.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "registered_open_problem",
+      "outside_lean_barrier": "Open conjecture for unrestricted b >= 4 and n >= b^3 outside the carry-free bridging regime; NOT proved in the manuscript or in Lean. Larger finite computational censuses lie outside this Lean formalization.",
+      "justification": "Registered as an open conjecture in the informal claim ledger (section 'Open Conjecture and Computational Evidence (Outside Lean)'). No compared theorem in Challenge.lean states it: the 12 compared theorems cover only the proved core, and the general-b theorems (window_theorem, holdsC_of_zeroless, holdsC_lt_cube, holdsC_two_nonzero_digits, holdsC_digit_sum_le) carry hypotheses (window admissibility, zeroless n, n < b^3, two nonzero digits, digit sum <= b - 1) that restrict them to sub-regimes. The conjecture is consistent with the proved failures, which occur only in bases 2 and 3. informal_statement is quoted verbatim from the ledger so the check-lean -r gate can match it; it states the same proposition as the brief's wording, with M_b(n) = Z_b(n) * n the smallest base-b zeroless multiple."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.HoldsC",
+      "justification": "Definition-level b-1 (twice). Every compared theorem that mentions HoldsC either assumes 2<=b or instantiates b with the literals 2 or 3, so b-1>=1 at every use and no truncation occurs. Sanity tests use b=2 and b=4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+      "justification": "Definition-level window cap b-1. Its only use in a compared theorem is window_theorem, which assumes 2<=b, so the cap is >=1 and the [1,b-1] range is non-empty; at b<=1 the predicate would be unsatisfiable, never vacuously true."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.base2_criterion",
+      "justification": "2^t-1 cannot truncate because 2^t>=1 for every t (and the statement also proves 0<t); n-1 cannot truncate because 3<=n."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "justification": "All divisions in the conclusion are real (Nat.cast to R per the typed statement). Denominators b^(i+1), d, b-1 (real), b^j and (b-1)*d^2 are all strictly positive under 2<=b and 2<=d, so the division-by-zero totalization never fires. No natural-number division appears; integrality of n=(b^j+1)/d is expressed multiplicatively as d*n=b^j+1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.divisor_family_cantor_gap",
+      "justification": "The only natural subtraction is b-1 in the cap hypothesis (b-1)*(d*m+r)+2<=n, guarded by 2<=b. The b-1 and d-1 in the conclusion are real subtractions on casts and cannot truncate."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZerolessMultipleExtremalBounds.holdsC_digit_sum_le",
+      "justification": "b-1 in the digit-sum hypothesis is guarded by 2<=b, so the bound is >=1; the hypothesis is satisfiable (witness b=4, n=17, digit sum 2<=3) and not vacuous."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ZerolessMultipleExtremalBounds.Zeroless",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation and Definitions: Zeroless b m",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "0 < m and 0 not in Nat.digits b m: a positive integer whose base-b digit list contains no digit 0. The conjunct 0 < m prevents m = 0 from passing vacuously, since Nat.digits b 0 = []. The base is intended to satisfy b >= 2, which every compared theorem guarantees (hypothesis 2 <= b or literal base 2 or 3). Sanity.lean: sanity_zeroless_85_base4_true (Zeroless 4 85, 85 = 1111 in base 4) affirmative; sanity_zeroless_17_base4_false (not Zeroless 4 17, 17 = 101 in base 4) and sanity_zeroless_zero_false (not Zeroless 4 0) negative."
+    },
+    {
+      "decl": "ZerolessMultipleExtremalBounds.IsMinZerolessMult",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation and Definitions: IsMinZerolessMult b n k",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "k>0, Zeroless b (k*n), and minimality over all positive k' with zeroless k'*n: the least zeroless multiplier Z_b(n). Uniqueness is proved (isMinZerolessMult_unique). Sanity: IsMinZerolessMult 4 17 5 affirmative, not IsMinZerolessMult 4 17 4 negative."
+    },
+    {
+      "decl": "ZerolessMultipleExtremalBounds.repunit",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation and Definitions: repunit b j",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Sum of b^i over i in range j, avoiding (b^j-1)/(b-1); the identity (b-1)*repunit b j + 1 = b^j is proved for b>=1. Sanity: repunit 4 2 = 5 and repunit 4 2 != 4."
+    },
+    {
+      "decl": "ZerolessMultipleExtremalBounds.HoldsC",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation and Definitions: HoldsC b n",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Exists k with IsMinZerolessMult b n k, (b-1)*k+2<=n, and ((b-1)*k+2=n iff exists j>=1, n=b^j+1); since the minimal multiplier is unique (isMinZerolessMult_unique), this is exactly property C(b) at n. The natural subtraction b - 1 is guarded at every compared use by 2 <= b or by the literal bases 2 and 3, so it never truncates there. Sanity.lean: sanity_holdsC_4_17 (HoldsC 4 17) affirmative; sanity_not_holdsC_2_11 (not HoldsC 2 11) negative."
+    },
+    {
+      "decl": "ZerolessMultipleExtremalBounds.WindowAdmissible",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation and Definitions: WindowAdmissible b g ds",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "1<=g<ds.length and every full window (ds.drop i).take g with i+g<=ds.length has sum in [1,b-1]. The natural subtraction b - 1 is guarded by 2 <= b in window_theorem, its only compared use; at b <= 1 the predicate is unsatisfiable, never vacuously true. Sanity.lean: sanity_windowAdmissible_4_2_17 (WindowAdmissible 4 2 (Nat.digits 4 17), digit list [1,0,1], both length-2 windows have sum 1) affirmative; sanity_windowAdmissible_false_zero_run (not WindowAdmissible 4 1 (Nat.digits 4 17), the middle length-1 window has sum 0) negative."
+    }
+  ],
+  "external_hypotheses": [],
+  "scope": {
+    "summary": "12 of 13 listed claims exact in Lean (all 12 proved-core claims, one per compared theorem in Challenge.lean, proved in the package with standard axioms only); 1 of 13 claims (conjecture_universal_b_ge_4) unformalized and registered outside Lean as registered_open_problem, NOT proved in Lean or in the manuscript; 5 of 5 definitions exact; 21 Sanity.lean theorems: 9 hypothesis-satisfiability witnesses, 1 parameter-domain witness (base3_infinite_failures_nonvacuous : ∃ _ : ℕ, True) and 11 definition checks (5 affirmative, 6 negative); 6 of 6 footguns guarded.",
+    "disclosures": [
+      "The universal b >= 4 bound (M_b(n) <= n(n - 2)/(b - 1) with equality iff n = b^j + 1, for every n > b not divisible by b) is registered as the open conjecture conjecture_universal_b_ge_4 (outside_lean_class registered_open_problem); it is not a Lean theorem and not proved in the manuscript. Larger finite computational censuses lie outside this Lean formalization.",
+      "This audit checked statements, definitions, witnesses and footguns by reading; Lean was not rebuilt here. Concrete numeric claims (Z_2(11)=93, Z_3(2362)=1324, no C(3) failure below 2362, the base-2 criterion on 45 small odd n, the t=0 base-3 family member, the Cantor-gap identity on its witness, and C(b) for b<n<b^3 with b=3..6) were independently recomputed and agree.",
+      "packet_sha256 reproduces as SHA-256 of the packet serialized as canonical JSON (sorted keys, compact separators, UTF-8); first_reading_sha256 and backtranslation_sha256 reproduce from raw file bytes. sources_sha256 is the digest of the 10 package .lean files, equal to sources_sha256 in receipt.json; it is not a digest of the informal claim ledger, and Challenge.lean and Solution.lean are outside the hashed set (receipt.json records them as spec_sha256 and solution_sha256).",
+      "All 12 per-theorem statement_sha256 values in the packet reproduce as the SHA-256 of their pretty-printed statement strings.",
+      "Verify.lean does not print axioms for the 21 Sanity.lean theorems (non-blocking; none of them is a compared theorem and the text search found no sorry, native_decide or axiom in Sanity.lean).",
+      "Narrowing re-attestation (2026-12-14): Challenge.lean is byte-for-byte unchanged since the Phase-2 audit (last modified 2026-12-13 9:54 PM MT, before fidelity-packet.json and the Phase-2 audit; the Lean sources_sha256 8d1c79eb... is unchanged; all 12 packet statement_sha256 values match the claims' lean_statement_sha256). The only claim-text change is the ledger attribution '(known, OEIS A165781)' added to theorem_3b_base2_least_failure, re-quoted verbatim; it does not change the mathematical statement, and the OEIS reference itself was not checked in this re-attestation."
+    ]
+  }
+}
