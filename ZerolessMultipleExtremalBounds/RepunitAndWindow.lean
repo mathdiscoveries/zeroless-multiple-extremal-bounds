@@ -14,8 +14,8 @@ import Mathlib.Tactic
 # Theorems 1 & 2 and Corollaries 1–4 (`ZerolessMultipleExtremalBounds.RepunitAndWindow`)
 
 Proves:
-- `repunit_family_min_mult` (Theorem 1): `Z_b(a * b^j + 1) = R_j` for `1 ≤ a < b`, `j ≥ 1`.
-- `window_theorem` (Theorem 2): carry-free window-sum criterion for `Zeroless b (R_g * n)` and `HoldsC b n`.
+- `repunit_family_min_mult` (Theorem 1): `Z_b(a * b^j + 1) = R_j` for `b ≥ 2`, `j ≥ 1`, `1 ≤ a < b`.
+- `window_theorem` (Theorem 2): carry-free window-sum criterion (`b ≥ 2`, `n > b`, `¬ b ∣ n`) for `Zeroless b (R_g * n)` and `HoldsC b n`.
 - `holdsC_of_zeroless` (Corollary 1), `holdsC_lt_cube` (Corollary 2),
   `holdsC_two_nonzero_digits` (Corollary 3), `holdsC_digit_sum_le` (Corollary 4).
 -/
@@ -131,8 +131,9 @@ private theorem digits_last_pos {b n : ℕ} (hn : 0 < n) :
   rw [heq]
   omega
 
-/-- **Theorem 2 (Window theorem):** Under `WindowAdmissible b g (Nat.digits b n)`, `R_g * n`
-is zeroless in base `b` and `C(b)` holds at `n` (both the bound and the equality classification). -/
+/-- **Theorem 2 (Window theorem):** For `b ≥ 2`, `n > b` with `¬ b ∣ n`, and
+`WindowAdmissible b g (Nat.digits b n)`, `R_g * n` is zeroless in base `b` and `C(b)` holds at
+`n` (both the bound and the equality classification). -/
 theorem window_theorem (b n g : ℕ) (hb : 2 ≤ b) (hn : b < n) (hndvd : ¬ b ∣ n)
     (hw : WindowAdmissible b g (Nat.digits b n)) :
     Zeroless b (repunit b g * n) ∧ HoldsC b n := by
@@ -287,7 +288,7 @@ theorem window_theorem (b n g : ℕ) (hb : 2 ≤ b) (hn : b < n) (hndvd : ¬ b �
     have := mul_sub_one_repunit b j (by omega)
     omega
 
-/-- **Corollary 1:** Every zeroless `n > b` satisfies `C(b)`. -/
+/-- **Corollary 1:** For `b ≥ 2`, every base-`b` zeroless `n > b` satisfies `C(b)`. -/
 theorem holdsC_of_zeroless (b n : ℕ) (hb : 2 ≤ b) (hn : b < n) (hz : Zeroless b n) :
     HoldsC b n := by
   have hndvd : ¬ b ∣ n := zeroless_imp_not_dvd hb hz
@@ -307,7 +308,7 @@ theorem holdsC_of_zeroless (b n : ℕ) (hb : 2 ≤ b) (hn : b < n) (hz : Zeroles
   have hne0 : (Nat.digits b n).getD i 0 ≠ 0 := fun h => hz.2 (h ▸ hmem)
   omega
 
-/-- **Corollary 2:** Every `b < n < b^3` not divisible by `b` satisfies `C(b)`. -/
+/-- **Corollary 2:** For `b ≥ 2`, every `b < n < b^3` not divisible by `b` satisfies `C(b)`. -/
 theorem holdsC_lt_cube (b n : ℕ) (hb : 2 ≤ b) (hn : b < n) (hcube : n < b ^ 3) (hndvd : ¬ b ∣ n) :
     HoldsC b n := by
   set ds := Nat.digits b n
@@ -366,8 +367,8 @@ theorem holdsC_lt_cube (b n : ℕ) (hb : 2 ≤ b) (hn : b < n) (hcube : n < b ^ 
       have := hlt_all 2 (by omega)
       omega
 
-/-- **Corollary 3:** Every two-nonzero-digit integer `A * b^j + C` (`j ≥ 1`, `1 ≤ A, C < b`)
-satisfies `C(b)`. -/
+/-- **Corollary 3:** For `b ≥ 2`, every two-nonzero-digit integer `A * b^j + C`
+(`j ≥ 1`, `1 ≤ A, C < b`) satisfies `C(b)`. -/
 theorem holdsC_two_nonzero_digits (b j A C : ℕ) (hb : 2 ≤ b) (hj : 1 ≤ j)
     (hA1 : 1 ≤ A) (hAb : A < b) (hC1 : 1 ≤ C) (hCb : C < b) : HoldsC b (A * b ^ j + C) := by
   set n := A * b ^ j + C
@@ -429,8 +430,8 @@ theorem holdsC_two_nonzero_digits (b j A C : ℕ) (hb : 2 ≤ b) (hj : 1 ≤ j)
     rw [hsum]
     exact ⟨hA1, by omega⟩
 
-/-- **Corollary 4:** Every `n > b` not divisible by `b` with base-`b` digit sum `≤ b - 1`
-satisfies `C(b)`. -/
+/-- **Corollary 4:** For `b ≥ 2`, every `n > b` not divisible by `b` with base-`b` digit sum
+`≤ b - 1` satisfies `C(b)`. -/
 theorem holdsC_digit_sum_le (b n : ℕ) (hb : 2 ≤ b) (hn : b < n) (hndvd : ¬ b ∣ n)
     (hsum : (Nat.digits b n).sum ≤ b - 1) : HoldsC b n := by
   set ds := Nat.digits b n

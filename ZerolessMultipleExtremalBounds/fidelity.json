@@ -3,7 +3,7 @@
   "target": "ZerolessMultipleExtremalBounds",
   "spec_module": "Challenge",
   "discipline": "pure-math",
-  "sources_sha256": "e5d0f92f769ec73ca86cfc5df9bf7e808b2e38b4445534092efb1b546c91c5cc",
+  "sources_sha256": "df11d2a80993e04b8232f2e47ec7e0797e3349bf0d0e4247d585900fc5ca4a37",
   "verdict": "PASS",
   "blocking_reds": 0,
   "open_problems": [],
@@ -246,5 +246,6 @@
       "Verify.lean runs #print axioms on 40 explicitly listed public library theorems (including all 12 compared theorems) and does not run #print axioms on the 21 Sanity.lean theorems; none of the Sanity.lean theorems is a compared theorem, and receipt.json records all 21 Sanity.lean theorems with zero bad axioms (propext, Classical.choice, Quot.sound only).",
       "The informal statement for theorem_3b_base2_least_failure notes the attribution '(known, OEIS A165781)'; the Lean theorem base2_least_failure proves the mathematical statement in base 2 directly and does not formalize the external OEIS citation."
     ]
-  }
+  },
+  "shipped_source_files": 10
 }

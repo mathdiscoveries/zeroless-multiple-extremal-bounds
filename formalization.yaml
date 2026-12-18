@@ -12,7 +12,7 @@ project:
     n remains open outside Lean): existence with <= n digits; Z_b(a*b^j + 1) =
     R_j; the carry-free window theorem (n > b, b not dividing n) and four
     corollaries (including b < n < b^3, b not dividing n); the base-2 order
-    criterion from OEIS A165781 (least failure n = 11 deduced);
+    criterion and least failure n = 11 (deduced from OEIS A165781);
     base-3 least failure n = 2362 (Z_3 = 1324) and infinite family
     (3^(6t+9) + 1)/7; and the Cantor-set displacement bound on d*n = b^j + 1. Standard axioms only.
     Generated and checked by AI systems. No human mathematician has yet
