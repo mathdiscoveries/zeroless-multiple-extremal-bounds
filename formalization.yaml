@@ -44,7 +44,7 @@ sources:
       an open conjecture outside Lean, and the base-2 least failure n = 11 is
       deduced from the known binary sequence OEIS A165781. Generated and
       checked by AI systems. No human mathematician has yet refereed the proof.
-  - title: "OEIS A165781: Smallest positive k such that k*(2n+1) has only 1s in binary"
+  - title: "OEIS A165781 (description: smallest positive k such that k*(2n+1) has only 1s in binary)"
     authors:
       - "OEIS Foundation Inc."
     id: "https://oeis.org/A165781"
@@ -53,8 +53,10 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: >-
-      Lists base-2 values Z_2(n) for odd n, from which the base-2 least
-      failure of C(2) at n = 11 (Z_2(11) = 93) is deduced.
+      Description of entry (not a verbatim OEIS title; consulted via the
+      original 2026-12-17 source ledger only, not re-accessed directly on
+      2026-12-21): lists base-2 values Z_2(n) for odd n, from which the
+      base-2 least failure of C(2) at n = 11 (Z_2(11) = 93) is deduced.
   - title: "Sums of proper divisors with missing digits"
     authors:
       - "K. Benli"
@@ -132,36 +134,38 @@ sources:
       Background reference on digit sums and congruence-class distribution of
       ellipsephic integers (bibliographic record verified via Crossref; no
       bound on the least zeroless multiple).
-  - title: "Problems and Solutions (Problem 12034, proposed by G. Galperin and Y. J. Ionin, solved by M. Reid)"
+  - title: "Problems and Solutions (Problem 12034, Multiples Without Large Digits, proposed by G. Galperin and Y. J. Ionin, solved by M. Reid)"
     authors:
       - "G. A. Edgar"
       - "D. H. Ullman"
       - "D. B. West"
     id: "https://doi.org/10.1080/00029890.2019.1664219"
     type: paper
-    location: "Amer. Math. Monthly 126 (2019), no. 10, 946-954 (Problem 12034 at 950-951), doi:10.1080/00029890.2019.1664219"
+    location: "Amer. Math. Monthly 126 (December 2019), no. 10, 946-954 (Problem 12034 at 950-951), doi:10.1080/00029890.2019.1664219"
     relationship: background
     author_endorsement: n/a
     note: >-
-      Existence of multiples with restricted digits in {1, ..., b/p} (consulted
-      via J. D. Cook's 2025 secondary summary and Crossref record; the
-      consulted summary reports existence without reporting a sharp quadratic
-      bound, and the full printed solution was not read).
-  - title: "Does every number not ending with zero have a multiple without zero digits at all? (2015 Q&A mirror)"
+      Full printed solution read (pp. 950-951, reviewed 2026-12-21): proves
+      all-base (b >= 2) existence of multiples with digits in {1, ..., b/p}
+      (p least prime factor of b) via Lemma 1 (pigeonhole repunit multiple
+      for the coprime part) and Lemma 2 (inductive base-supported block lift,
+      repeated via Lemma 1 and scaled by the remaining prime power); states
+      no digit-length or extremal size bound.
+  - title: "Answer to: Does every number not ending with zero have a multiple without zero digits at all?"
     authors:
-      - "Anonymous (2015 Q&A mirror; original Math.SE thread unresolved)"
-    id: "https://mathstx.blogspot.com/2015/09/recreational-mathematics-does-every.html"
+      - "N. S."
+    id: "https://math.stackexchange.com/a/2067782"
     type: web discussion
-    location: "Mirror at https://mathstx.blogspot.com/2015/09/recreational-mathematics-does-every.html (2015; original Math.SE thread unresolved)"
+    location: "Mathematics Stack Exchange, December 21, 2016 (last edited April 13, 2017), https://math.stackexchange.com/a/2067782"
     relationship: background
     author_endorsement: n/a
     note: >-
-      Read in full via the 2015 mirror (original Math.SE thread unresolved;
-      authorship and priority are not inferred from the mirror): direct decimal
-      (b = 10) proof antecedent for existence using a 2^k/5^k suffix lift and
-      repeated-block pigeonhole argument, without a stated size bound. Theorem
-      2 generalizes the lift to arbitrary bases b >= 2 and proves an explicit
-      n-digit upper bound.
+      Accepted answer text and metadata read in full on 2026-12-21
+      (supersedes prior unresolved mirror citation without inferring
+      priority from the mirror date): base-10 existence proof via inductive
+      k-digit multiples of 2^k (digits 1..2) and 5^k (digits 1..5) repeated
+      by pigeonhole to absorb the coprime factor, noting digits 1..5
+      suffice; states no digit-length or extremal size bound.
   - title: "Distribution of integers with digit restrictions via Markov chains"
     authors:
       - "Vicente Saavedra-Araya"
@@ -250,7 +254,7 @@ automation:
     - method: agent
       framework: "AI systems operated by the author"
       models: []
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -261,7 +265,7 @@ automation:
     - method: agent
       framework: "AI systems (automated statement-fidelity assessment)"
       models: []
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -272,7 +276,7 @@ automation:
         mathematical statements. No human mathematician has yet refereed the
         proof.
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
