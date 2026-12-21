@@ -4,18 +4,18 @@ version: "v0.4"
 project:
   name: "Repunit Bound for Zeroless Multiples"
   description: >-
-    For base b >= 2 and integer n >= 1 with b not dividing n, let Z_b(n) be
-    the least k >= 1 such that k*n has no base-b digit 0, and R_j = sum_{i < j}
-    b^i. Property C(b) at n asserts (b - 1)*Z_b(n) + 2 <= n with equality iff
-    n = b^j + 1. This pure-kernel Lean 4 package proves 12 compared
-    declarations (the universal b >= 4 bound for all n > b with b not dividing
-    n remains open outside Lean): existence with <= n digits; Z_b(a*b^j + 1) =
-    R_j; the carry-free window theorem (n > b, b not dividing n) and four
-    corollaries (including b < n < b^3, b not dividing n); the base-2 order
-    criterion and least failure n = 11 (deduced from OEIS A165781);
-    base-3 least failure n = 2362 (Z_3 = 1324) and infinite family
-    (3^(6t+9) + 1)/7; and the Cantor-set displacement bound on d*n = b^j + 1. Standard axioms only.
-    Generated and checked by AI systems. No human mathematician has yet
+    For base b≥2 and n≥1 with b∤n, let Z_b(n) be the least k≥1 such that k*n
+    has no base-b digit 0, and R_j = sum_{i<j} b^i. Property C(b) at n asserts
+    (b-1)Z_b(n)+2 ≤ n with equality iff n = b^j+1 (j≥1). This pure-kernel
+    Lean 4 package proves 12 compared declarations (the universal b≥4 bound
+    for n>b, b∤n remains open outside Lean): existence with ≤n digits; exact
+    Z_b(a*b^j+1) = R_j for j≥1 and 1≤a<b; the carry-free window theorem
+    (n>b, b∤n) and four corollaries (including b<n<b^3, b∤n); the base-2 order
+    criterion (odd n≥3) and least failure for n>2, 2∤n at n=11 (Z_2(11)=93,
+    deduced from OEIS A165781); the base-3 least failure for n>3, 3∤n at
+    n=2362 (Z_3(2362)=1324) and infinite family (3^(6t+9)+1)/7 (t≥0); and the
+    Cantor-set displacement bound on d*n = b^j+1 (j≥1, d≥2). Standard axioms
+    only. Generated and checked by AI systems. No human mathematician has yet
     refereed the proof.
     https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds
   authors:
@@ -41,9 +41,10 @@ sources:
       Companion archive entry. Proved core formalized in pure-kernel Lean 4
       (12 compared declarations, presented in the companion preprint as 6 core
       theorems, 4 corollaries, and 2 propositions); universal b >= 4 bound is
-      an open conjecture outside Lean, and the base-2 least failure n = 11 is
-      deduced from the known binary sequence OEIS A165781. Generated and
-      checked by AI systems. No human mathematician has yet refereed the proof.
+      an open conjecture outside Lean, and the base-2 least failure for n > 2
+      with 2 ∤ n at n = 11 is deduced from the known binary sequence OEIS
+      A165781. Generated and checked by AI systems. No human mathematician has
+      yet refereed the proof.
   - title: "OEIS A165781 (description: smallest positive k such that k*(2n+1) has only 1s in binary)"
     authors:
       - "OEIS Foundation Inc."
@@ -56,7 +57,8 @@ sources:
       Description of entry (not a verbatim OEIS title; consulted via the
       original 2026-12-17 source ledger only, not re-accessed directly on
       2026-12-21): lists base-2 values Z_2(n) for odd n, from which the
-      base-2 least failure of C(2) at n = 11 (Z_2(11) = 93) is deduced.
+      base-2 least failure of C(2) for n > 2 with 2 ∤ n at n = 11
+      (Z_2(11) = 93) is deduced.
   - title: "Sums of proper divisors with missing digits"
     authors:
       - "K. Benli"
