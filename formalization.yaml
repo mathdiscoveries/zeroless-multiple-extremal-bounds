@@ -32,9 +32,9 @@ sources:
   - title: "Repunit Bound for Zeroless Multiples"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds"
+    id: "https://doi.org/10.5281/zenodo.25508336"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds"
+    location: "https://doi.org/10.5281/zenodo.25508336"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -45,6 +45,7 @@ sources:
       with 2 ∤ n at n = 11 is deduced from the known binary sequence OEIS
       A165781. Generated and checked by AI systems. No human mathematician has
       yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/zeroless-multiple-extremal-bounds.
   - title: "OEIS A165781 (description: smallest positive k such that k*(2n+1) has only 1s in binary)"
     authors:
       - "OEIS Foundation Inc."
