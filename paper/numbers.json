@@ -1,0 +1,1352 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "repunit_family_all_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b2_criterion_all_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b2_small_all_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b2_first_failure_is_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_interval_partition_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_scan_all_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_eq_list",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_fails_list",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_2362_z",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_2644_z",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_2812_z",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_infinite_family_congruences",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_low6_and_top4_obstructions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_k3_all_six_gaps_gt_cap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_k3_gap_r6_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_k3_r6_next_point_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_k3_outward_decimal_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_k3_t0_corr_lt_margin",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b_ge4_scan_zero_failures_exact_eq",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cantor_witness_w4_205",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cantor_witness_w4_20165",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cantor_witness_w5_279018",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "b2_n_max",
+      "note": "input_param:upper odd modulus horizon for base-2 scan",
+      "raw": "101"
+    },
+    {
+      "key": "b3_scan_max",
+      "note": "input_param:upper modulus horizon for base-3 scan",
+      "raw": "5000"
+    },
+    {
+      "key": "b_ge4_max_base",
+      "note": "input_param:maximum base checked in finite b >= 4 scan",
+      "raw": "10"
+    },
+    {
+      "key": "b_ge4_scan_max",
+      "note": "input_param:upper modulus horizon for bases 4..10 scan",
+      "raw": "2000"
+    },
+    {
+      "key": "fig_b3_xmax",
+      "note": "input_param:upper modulus plotted in base-3 vs base-10 figure",
+      "raw": "3000"
+    },
+    {
+      "key": "fig_b4_xmax",
+      "note": "input_param:upper modulus plotted in base-4 ratio figure",
+      "raw": "1200"
+    },
+    {
+      "key": "repunit_j_max",
+      "note": "input_param:maximum exponent j in finite repunit-family verification",
+      "raw": "4"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b10_runner_den": {
+      "auxiliary": false,
+      "key": "b10_runner_den",
+      "note": "Base-10 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "b10_runner_n": {
+      "auxiliary": false,
+      "key": "b10_runner_n",
+      "note": "Base-10 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "102",
+      "tex": "102",
+      "word": "one hundred two"
+    },
+    "b10_runner_num": {
+      "auxiliary": false,
+      "key": "b10_runner_num",
+      "note": "Base-10 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "b10_runner_z": {
+      "auxiliary": false,
+      "key": "b10_runner_z",
+      "note": "Base-10 runner-up Z_10(n)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "b2_ex_11": {
+      "auxiliary": false,
+      "key": "b2_ex_11",
+      "note": "Excess at n = 11",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "b2_ex_13": {
+      "auxiliary": false,
+      "key": "b2_ex_13",
+      "note": "Excess at n = 13",
+      "ratio": null,
+      "raw": "304",
+      "tex": "304",
+      "word": "three hundred four"
+    },
+    "b2_ex_19": {
+      "auxiliary": false,
+      "key": "b2_ex_19",
+      "note": "Excess at n = 19",
+      "ratio": null,
+      "raw": "13780",
+      "tex": "13{,}780",
+      "word": "thirteen thousand seven hundred eighty"
+    },
+    "b2_ex_23": {
+      "auxiliary": false,
+      "key": "b2_ex_23",
+      "note": "Excess at n = 23",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "b2_fail_count": {
+      "auxiliary": false,
+      "key": "b2_fail_count",
+      "note": "Count of odd moduli n in [3, 101] failing C(2)",
+      "ratio": null,
+      "raw": "33",
+      "tex": "33",
+      "word": "thirty-three"
+    },
+    "b2_fail_n_13": {
+      "auxiliary": false,
+      "key": "b2_fail_n_13",
+      "note": "Second base-2 failure modulus n = 13",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "b2_fail_n_19": {
+      "auxiliary": false,
+      "key": "b2_fail_n_19",
+      "note": "Third base-2 failure modulus n = 19",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "b2_fail_n_23": {
+      "auxiliary": false,
+      "key": "b2_fail_n_23",
+      "note": "Fourth base-2 failure modulus n = 23",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "b2_first_fail": {
+      "auxiliary": false,
+      "key": "b2_first_fail",
+      "note": "Least base-2 failure modulus",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "b2_lhs_11": {
+      "auxiliary": false,
+      "key": "b2_lhs_11",
+      "note": "Z_2(11) + 2",
+      "ratio": null,
+      "raw": "95",
+      "tex": "95",
+      "word": "ninety-five"
+    },
+    "b2_lhs_13": {
+      "auxiliary": false,
+      "key": "b2_lhs_13",
+      "note": "Z_2(13) + 2",
+      "ratio": null,
+      "raw": "317",
+      "tex": "317",
+      "word": "three hundred seventeen"
+    },
+    "b2_lhs_19": {
+      "auxiliary": false,
+      "key": "b2_lhs_19",
+      "note": "Z_2(19) + 2",
+      "ratio": null,
+      "raw": "13799",
+      "tex": "13{,}799",
+      "word": "thirteen thousand seven hundred ninety-nine"
+    },
+    "b2_lhs_23": {
+      "auxiliary": false,
+      "key": "b2_lhs_23",
+      "note": "Z_2(23) + 2",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "b2_n_max": {
+      "auxiliary": false,
+      "key": "b2_n_max",
+      "note": "input_param:upper odd modulus horizon for base-2 scan",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "b2_ord_11": {
+      "auxiliary": false,
+      "key": "b2_ord_11",
+      "note": "Multiplicative order ord_11(2)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "b2_ord_13": {
+      "auxiliary": false,
+      "key": "b2_ord_13",
+      "note": "Multiplicative order ord_13(2)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "b2_ord_19": {
+      "auxiliary": false,
+      "key": "b2_ord_19",
+      "note": "Multiplicative order ord_19(2)",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "b2_ord_23": {
+      "auxiliary": false,
+      "key": "b2_ord_23",
+      "note": "Multiplicative order ord_23(2)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "b2_prod_11": {
+      "auxiliary": false,
+      "key": "b2_prod_11",
+      "note": "Least base-2 zeroless multiple 93*11 = 1023",
+      "ratio": null,
+      "raw": "1023",
+      "tex": "1023",
+      "word": "one thousand twenty-three"
+    },
+    "b2_tested": {
+      "auxiliary": false,
+      "key": "b2_tested",
+      "note": "Count of odd moduli n in [3, 101] checked in base 2",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "b2_z_11": {
+      "auxiliary": false,
+      "key": "b2_z_11",
+      "note": "Minimal base-2 zeroless multiplier Z_2(11)",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "b2_z_13": {
+      "auxiliary": false,
+      "key": "b2_z_13",
+      "note": "Minimal base-2 zeroless multiplier Z_2(13)",
+      "ratio": null,
+      "raw": "315",
+      "tex": "315",
+      "word": "three hundred fifteen"
+    },
+    "b2_z_19": {
+      "auxiliary": false,
+      "key": "b2_z_19",
+      "note": "Minimal base-2 zeroless multiplier Z_2(19)",
+      "ratio": null,
+      "raw": "13797",
+      "tex": "13{,}797",
+      "word": "thirteen thousand seven hundred ninety-seven"
+    },
+    "b2_z_23": {
+      "auxiliary": false,
+      "key": "b2_z_23",
+      "note": "Minimal base-2 zeroless multiplier Z_2(23)",
+      "ratio": null,
+      "raw": "89",
+      "tex": "89",
+      "word": "eighty-nine"
+    },
+    "b3_below_count": {
+      "auxiliary": false,
+      "key": "b3_below_count",
+      "note": "Admissible base-3 moduli in (3, 2362)",
+      "ratio": null,
+      "raw": "1572",
+      "tex": "1572",
+      "word": "one thousand five hundred seventy-two"
+    },
+    "b3_eq_count": {
+      "auxiliary": false,
+      "key": "b3_eq_count",
+      "note": "Equality moduli 3^j+1 in (3, 2362)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "b3_excess_2362": {
+      "auxiliary": false,
+      "key": "b3_excess_2362",
+      "note": "Excess 2*Z_3(2362) + 2 - 2362",
+      "ratio": null,
+      "raw": "288",
+      "tex": "288",
+      "word": "two hundred eighty-eight"
+    },
+    "b3_excess_2644": {
+      "auxiliary": false,
+      "key": "b3_excess_2644",
+      "note": "Excess at n = 2644",
+      "ratio": null,
+      "raw": "2790",
+      "tex": "2790",
+      "word": "two thousand seven hundred ninety"
+    },
+    "b3_fails_5000": {
+      "auxiliary": false,
+      "key": "b3_fails_5000",
+      "note": "Total base-3 failures in (3, 5000]",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "b3_first_fail": {
+      "auxiliary": false,
+      "key": "b3_first_fail",
+      "note": "Least base-3 failure modulus",
+      "ratio": null,
+      "raw": "2362",
+      "tex": "2362",
+      "word": "two thousand three hundred sixty-two"
+    },
+    "b3_interval_div3": {
+      "auxiliary": false,
+      "key": "b3_interval_div3",
+      "note": "Multiples of 3 in [27, 2361]",
+      "ratio": null,
+      "raw": "779",
+      "tex": "779",
+      "word": "seven hundred seventy-nine"
+    },
+    "b3_interval_eq": {
+      "auxiliary": false,
+      "key": "b3_interval_eq",
+      "note": "Power-plus-one equality moduli 3^j+1 in [27, 2361]",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b3_interval_max_z": {
+      "auxiliary": false,
+      "key": "b3_interval_max_z",
+      "note": "Maximum exact Z_3(n) across the 1,551 strict moduli in [27, 2361]",
+      "ratio": null,
+      "raw": "607",
+      "tex": "607",
+      "word": "six hundred seven"
+    },
+    "b3_interval_slots": {
+      "auxiliary": false,
+      "key": "b3_interval_slots",
+      "note": "Total integer slots in [27, 2361]",
+      "ratio": null,
+      "raw": "2335",
+      "tex": "2335",
+      "word": "two thousand three hundred thirty-five"
+    },
+    "b3_interval_strict": {
+      "auxiliary": false,
+      "key": "b3_interval_strict",
+      "note": "Strict-witness moduli in [27, 2361]",
+      "ratio": null,
+      "raw": "1551",
+      "tex": "1551",
+      "word": "one thousand five hundred fifty-one"
+    },
+    "b3_k3_cap_den": {
+      "auxiliary": false,
+      "key": "b3_k3_cap_den",
+      "note": "Denominator of asymptotic cap 1/98 for b=3, d=7",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "b3_k3_cap_hi_5dp": {
+      "auxiliary": false,
+      "key": "b3_k3_cap_hi_5dp",
+      "note": "Outward-safe 5-decimal ceiling bound above 1/98",
+      "ratio": null,
+      "raw": "0.01021",
+      "tex": "0.01021",
+      "word": null
+    },
+    "b3_k3_margin_den": {
+      "auxiliary": false,
+      "key": "b3_k3_margin_den",
+      "note": "Denominator of exact gap margin 5/378 - 1/98 = 4/1323",
+      "ratio": null,
+      "raw": "1323",
+      "tex": "1323",
+      "word": "one thousand three hundred twenty-three"
+    },
+    "b3_k3_margin_num": {
+      "auxiliary": false,
+      "key": "b3_k3_margin_num",
+      "note": "Numerator of exact gap margin 5/378 - 1/98 = 4/1323",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "b3_k3_min_gap_den": {
+      "auxiliary": false,
+      "key": "b3_k3_min_gap_den",
+      "note": "Denominator of smallest K_3 right-hand gap at 6/7 (5/378)",
+      "ratio": null,
+      "raw": "378",
+      "tex": "378",
+      "word": "three hundred seventy-eight"
+    },
+    "b3_k3_min_gap_lo_5dp": {
+      "auxiliary": false,
+      "key": "b3_k3_min_gap_lo_5dp",
+      "note": "Outward-safe 5-decimal floor bound below 5/378",
+      "ratio": null,
+      "raw": "0.01322",
+      "tex": "0.01322",
+      "word": null
+    },
+    "b3_k3_min_gap_num": {
+      "auxiliary": false,
+      "key": "b3_k3_min_gap_num",
+      "note": "Numerator of smallest K_3 right-hand gap at 6/7 (5/378)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b3_k3_r1_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r1_den",
+      "note": "K_3 right-hand gap denominator at 1/7",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "b3_k3_r1_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r1_num",
+      "note": "K_3 right-hand gap numerator at 1/7",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b3_k3_r2_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r2_den",
+      "note": "K_3 right-hand gap denominator at 2/7",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "b3_k3_r2_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r2_num",
+      "note": "K_3 right-hand gap numerator at 2/7",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "b3_k3_r3_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r3_den",
+      "note": "K_3 right-hand gap denominator at 3/7",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "b3_k3_r3_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r3_num",
+      "note": "K_3 right-hand gap numerator at 3/7",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "b3_k3_r4_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r4_den",
+      "note": "K_3 right-hand gap denominator at 4/7",
+      "ratio": null,
+      "raw": "126",
+      "tex": "126",
+      "word": "one hundred twenty-six"
+    },
+    "b3_k3_r4_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r4_num",
+      "note": "K_3 right-hand gap numerator at 4/7",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b3_k3_r5_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r5_den",
+      "note": "K_3 right-hand gap denominator at 5/7",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "b3_k3_r5_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r5_num",
+      "note": "K_3 right-hand gap numerator at 5/7",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b3_k3_r6_next_den": {
+      "auxiliary": false,
+      "key": "b3_k3_r6_next_den",
+      "note": "Denominator of inf{x in K_3 : x > 6/7} = 47/54",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "b3_k3_r6_next_num": {
+      "auxiliary": false,
+      "key": "b3_k3_r6_next_num",
+      "note": "Numerator of inf{x in K_3 : x > 6/7} = 47/54",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "b3_k3_t0_corr_den": {
+      "auxiliary": false,
+      "key": "b3_k3_t0_corr_den",
+      "note": "Denominator of t=0 finite correction 36/(98*3^9) = 2/107163",
+      "ratio": null,
+      "raw": "107163",
+      "tex": "107{,}163",
+      "word": "one hundred seven thousand one hundred sixty-three"
+    },
+    "b3_k3_t0_corr_num": {
+      "auxiliary": false,
+      "key": "b3_k3_t0_corr_num",
+      "note": "Numerator of t=0 finite correction 36/(98*3^9) = 2/107163",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "b3_lhs_2362": {
+      "auxiliary": false,
+      "key": "b3_lhs_2362",
+      "note": "2*Z_3(2362) + 2",
+      "ratio": null,
+      "raw": "2650",
+      "tex": "2650",
+      "word": "two thousand six hundred fifty"
+    },
+    "b3_lhs_2644": {
+      "auxiliary": false,
+      "key": "b3_lhs_2644",
+      "note": "2*Z_3(2644) + 2",
+      "ratio": null,
+      "raw": "5434",
+      "tex": "5434",
+      "word": "five thousand four hundred thirty-four"
+    },
+    "b3_lhs_2812": {
+      "auxiliary": false,
+      "key": "b3_lhs_2812",
+      "note": "2*Z_3(2812) + 2",
+      "ratio": null,
+      "raw": "5152",
+      "tex": "5152",
+      "word": "five thousand one hundred fifty-two"
+    },
+    "b3_lt27_admissible": {
+      "auxiliary": false,
+      "key": "b3_lt27_admissible",
+      "note": "Admissible base-3 moduli in (3, 27)",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "b3_prod_2362": {
+      "auxiliary": false,
+      "key": "b3_prod_2362",
+      "note": "Minimal base-3 zeroless multiple of 2362",
+      "ratio": null,
+      "raw": "3127288",
+      "tex": "3{,}127{,}288",
+      "word": null
+    },
+    "b3_scan_max": {
+      "auxiliary": false,
+      "key": "b3_scan_max",
+      "note": "input_param:upper modulus horizon for base-3 scan",
+      "ratio": null,
+      "raw": "5000",
+      "tex": "5000",
+      "word": "five thousand"
+    },
+    "b3_second_fail": {
+      "auxiliary": false,
+      "key": "b3_second_fail",
+      "note": "Second base-3 failure modulus",
+      "ratio": null,
+      "raw": "2644",
+      "tex": "2644",
+      "word": "two thousand six hundred forty-four"
+    },
+    "b3_t0_cutoff": {
+      "auxiliary": false,
+      "key": "b3_t0_cutoff",
+      "note": "Theorem lower cutoff 7*3^5 for t=0",
+      "ratio": null,
+      "raw": "1701",
+      "tex": "1701",
+      "word": "one thousand seven hundred one"
+    },
+    "b3_t0_excess": {
+      "auxiliary": false,
+      "key": "b3_t0_excess",
+      "note": "Excess at n = 2812",
+      "ratio": null,
+      "raw": "2340",
+      "tex": "2340",
+      "word": "two thousand three hundred forty"
+    },
+    "b3_t0_n": {
+      "auxiliary": false,
+      "key": "b3_t0_n",
+      "note": "Base-3 infinite family t=0 modulus (3^9+1)/7",
+      "ratio": null,
+      "raw": "2812",
+      "tex": "2812",
+      "word": "two thousand eight hundred twelve"
+    },
+    "b3_t0_prod": {
+      "auxiliary": false,
+      "key": "b3_t0_prod",
+      "note": "Minimal base-3 zeroless multiple of 2812",
+      "ratio": null,
+      "raw": "7240900",
+      "tex": "7{,}240{,}900",
+      "word": null
+    },
+    "b3_t0_prod_b3": {
+      "auxiliary": false,
+      "key": "b3_t0_prod_b3",
+      "note": "Base-3 digit string of minimal zeroless multiple of 2812",
+      "ratio": null,
+      "raw": "111121212122111",
+      "tex": "111121212122111",
+      "word": null
+    },
+    "b3_t0_z": {
+      "auxiliary": false,
+      "key": "b3_t0_z",
+      "note": "Exact Z_3(2812)",
+      "ratio": null,
+      "raw": "2575",
+      "tex": "2575",
+      "word": "two thousand five hundred seventy-five"
+    },
+    "b3_t1_cutoff": {
+      "auxiliary": false,
+      "key": "b3_t1_cutoff",
+      "note": "Theorem lower cutoff 7*3^11 for t=1",
+      "ratio": null,
+      "raw": "1240029",
+      "tex": "1{,}240{,}029",
+      "word": null
+    },
+    "b3_t1_n": {
+      "auxiliary": false,
+      "key": "b3_t1_n",
+      "note": "Base-3 infinite family t=1 modulus (3^15+1)/7",
+      "ratio": null,
+      "raw": "2049844",
+      "tex": "2{,}049{,}844",
+      "word": null
+    },
+    "b3_window_below": {
+      "auxiliary": false,
+      "key": "b3_window_below",
+      "note": "Window-admissible base-3 moduli in (3, 2362)",
+      "ratio": null,
+      "raw": "401",
+      "tex": "401",
+      "word": "four hundred one"
+    },
+    "b3_z_2362": {
+      "auxiliary": false,
+      "key": "b3_z_2362",
+      "note": "Exact Z_3(2362)",
+      "ratio": null,
+      "raw": "1324",
+      "tex": "1324",
+      "word": "one thousand three hundred twenty-four"
+    },
+    "b3_z_2644": {
+      "auxiliary": false,
+      "key": "b3_z_2644",
+      "note": "Exact Z_3(2644)",
+      "ratio": null,
+      "raw": "2716",
+      "tex": "2716",
+      "word": "two thousand seven hundred sixteen"
+    },
+    "b4_runner_den": {
+      "auxiliary": false,
+      "key": "b4_runner_den",
+      "note": "Base-4 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "b4_runner_n": {
+      "auxiliary": false,
+      "key": "b4_runner_n",
+      "note": "Base-4 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "b4_runner_num": {
+      "auxiliary": false,
+      "key": "b4_runner_num",
+      "note": "Base-4 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "b4_runner_z": {
+      "auxiliary": false,
+      "key": "b4_runner_z",
+      "note": "Base-4 runner-up Z_4(n)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "b5_runner_den": {
+      "auxiliary": false,
+      "key": "b5_runner_den",
+      "note": "Base-5 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "625",
+      "tex": "625",
+      "word": "six hundred twenty-five"
+    },
+    "b5_runner_n": {
+      "auxiliary": false,
+      "key": "b5_runner_n",
+      "note": "Base-5 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "627",
+      "tex": "627",
+      "word": "six hundred twenty-seven"
+    },
+    "b5_runner_num": {
+      "auxiliary": false,
+      "key": "b5_runner_num",
+      "note": "Base-5 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "324",
+      "tex": "324",
+      "word": "three hundred twenty-four"
+    },
+    "b5_runner_z": {
+      "auxiliary": false,
+      "key": "b5_runner_z",
+      "note": "Base-5 runner-up Z_5(n)",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "b6_runner_den": {
+      "auxiliary": false,
+      "key": "b6_runner_den",
+      "note": "Base-6 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "b6_runner_n": {
+      "auxiliary": false,
+      "key": "b6_runner_n",
+      "note": "Base-6 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "b6_runner_num": {
+      "auxiliary": false,
+      "key": "b6_runner_num",
+      "note": "Base-6 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b6_runner_z": {
+      "auxiliary": false,
+      "key": "b6_runner_z",
+      "note": "Base-6 runner-up Z_6(n)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "b7_runner_den": {
+      "auxiliary": false,
+      "key": "b7_runner_den",
+      "note": "Base-7 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "343",
+      "tex": "343",
+      "word": "three hundred forty-three"
+    },
+    "b7_runner_n": {
+      "auxiliary": false,
+      "key": "b7_runner_n",
+      "note": "Base-7 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "345",
+      "tex": "345",
+      "word": "three hundred forty-five"
+    },
+    "b7_runner_num": {
+      "auxiliary": false,
+      "key": "b7_runner_num",
+      "note": "Base-7 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "174",
+      "tex": "174",
+      "word": "one hundred seventy-four"
+    },
+    "b7_runner_z": {
+      "auxiliary": false,
+      "key": "b7_runner_z",
+      "note": "Base-7 runner-up Z_7(n)",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "b8_runner_den": {
+      "auxiliary": false,
+      "key": "b8_runner_den",
+      "note": "Base-8 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "b8_runner_n": {
+      "auxiliary": false,
+      "key": "b8_runner_n",
+      "note": "Base-8 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "b8_runner_num": {
+      "auxiliary": false,
+      "key": "b8_runner_num",
+      "note": "Base-8 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "b8_runner_z": {
+      "auxiliary": false,
+      "key": "b8_runner_z",
+      "note": "Base-8 runner-up Z_8(n)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "b9_runner_den": {
+      "auxiliary": false,
+      "key": "b9_runner_den",
+      "note": "Base-9 runner-up exact ratio denominator",
+      "ratio": null,
+      "raw": "729",
+      "tex": "729",
+      "word": "seven hundred twenty-nine"
+    },
+    "b9_runner_n": {
+      "auxiliary": false,
+      "key": "b9_runner_n",
+      "note": "Base-9 runner-up n > b^2 outside b^j+1",
+      "ratio": null,
+      "raw": "731",
+      "tex": "731",
+      "word": "seven hundred thirty-one"
+    },
+    "b9_runner_num": {
+      "auxiliary": false,
+      "key": "b9_runner_num",
+      "note": "Base-9 runner-up exact ratio numerator",
+      "ratio": null,
+      "raw": "368",
+      "tex": "368",
+      "word": "three hundred sixty-eight"
+    },
+    "b9_runner_z": {
+      "auxiliary": false,
+      "key": "b9_runner_z",
+      "note": "Base-9 runner-up Z_9(n)",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "b_ge4_beyond_cube_pairs": {
+      "auxiliary": false,
+      "key": "b_ge4_beyond_cube_pairs",
+      "note": "Subset with b^3 <= n <= 2000 (beyond Corollary 6)",
+      "ratio": null,
+      "raw": "9192",
+      "tex": "9192",
+      "word": "nine thousand one hundred ninety-two"
+    },
+    "b_ge4_cube_pairs": {
+      "auxiliary": false,
+      "key": "b_ge4_cube_pairs",
+      "note": "Subset with b < n < b^3 (covered by Corollary 6)",
+      "ratio": null,
+      "raw": "2576",
+      "tex": "2576",
+      "word": "two thousand five hundred seventy-six"
+    },
+    "b_ge4_eq_total": {
+      "auxiliary": false,
+      "key": "b_ge4_eq_total",
+      "note": "Total equality cases n = b^j + 1 across 4<=b<=10, b<n<=2000",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "b_ge4_max_base": {
+      "auxiliary": false,
+      "key": "b_ge4_max_base",
+      "note": "input_param:maximum base checked in finite b >= 4 scan",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "b_ge4_scan_max": {
+      "auxiliary": false,
+      "key": "b_ge4_scan_max",
+      "note": "input_param:upper modulus horizon for bases 4..10 scan",
+      "ratio": null,
+      "raw": "2000",
+      "tex": "2000",
+      "word": "two thousand"
+    },
+    "b_ge4_total_pairs": {
+      "auxiliary": false,
+      "key": "b_ge4_total_pairs",
+      "note": "Total admissible (b,n) pairs verified for 4<=b<=10, b<n<=2000",
+      "ratio": null,
+      "raw": "11768",
+      "tex": "11{,}768",
+      "word": "eleven thousand seven hundred sixty-eight"
+    },
+    "fig_b3_xmax": {
+      "auxiliary": false,
+      "key": "fig_b3_xmax",
+      "note": "input_param:upper modulus plotted in base-3 vs base-10 figure",
+      "ratio": null,
+      "raw": "3000",
+      "tex": "3000",
+      "word": "three thousand"
+    },
+    "fig_b4_xmax": {
+      "auxiliary": false,
+      "key": "fig_b4_xmax",
+      "note": "input_param:upper modulus plotted in base-4 ratio figure",
+      "ratio": null,
+      "raw": "1200",
+      "tex": "1200",
+      "word": "one thousand two hundred"
+    },
+    "repunit_j_max": {
+      "auxiliary": false,
+      "key": "repunit_j_max",
+      "note": "input_param:maximum exponent j in finite repunit-family verification",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "repunit_pairs_checked": {
+      "auxiliary": false,
+      "key": "repunit_pairs_checked",
+      "note": "Total (b,j,a) triples verified for Z_b(a*b^j+1)=R_j",
+      "ratio": null,
+      "raw": "180",
+      "tex": "180",
+      "word": "one hundred eighty"
+    },
+    "w4_20165_cap_den": {
+      "auxiliary": false,
+      "key": "w4_20165_cap_den",
+      "note": "Exact displacement cap denominator (w4_20165)",
+      "ratio": null,
+      "raw": "49152",
+      "tex": "49{,}152",
+      "word": "forty-nine thousand one hundred fifty-two"
+    },
+    "w4_20165_cap_num": {
+      "auxiliary": false,
+      "key": "w4_20165_cap_num",
+      "note": "Exact displacement cap numerator (w4_20165)",
+      "ratio": null,
+      "raw": "97",
+      "tex": "97",
+      "word": "ninety-seven"
+    },
+    "w4_20165_gap_den": {
+      "auxiliary": false,
+      "key": "w4_20165_gap_den",
+      "note": "Exact displacement denominator (w4_20165)",
+      "ratio": null,
+      "raw": "39936",
+      "tex": "39{,}936",
+      "word": "thirty-nine thousand nine hundred thirty-six"
+    },
+    "w4_20165_gap_num": {
+      "auxiliary": false,
+      "key": "w4_20165_gap_num",
+      "note": "Exact displacement numerator (w4_20165)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "w4_20165_k": {
+      "auxiliary": false,
+      "key": "w4_20165_k",
+      "note": "Cantor-gap witness multiplier k = d*m + r (w4_20165)",
+      "ratio": null,
+      "raw": "593",
+      "tex": "593",
+      "word": "five hundred ninety-three"
+    },
+    "w4_20165_m": {
+      "auxiliary": false,
+      "key": "w4_20165_m",
+      "note": "Cantor-gap witness quotient m (w4_20165)",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "w4_20165_n": {
+      "auxiliary": false,
+      "key": "w4_20165_n",
+      "note": "Cantor-gap witness modulus (w4_20165)",
+      "ratio": null,
+      "raw": "20165",
+      "tex": "20{,}165",
+      "word": "twenty thousand one hundred sixty-five"
+    },
+    "w4_205_cap_den": {
+      "auxiliary": false,
+      "key": "w4_205_cap_den",
+      "note": "Exact displacement cap denominator (w4_205)",
+      "ratio": null,
+      "raw": "960",
+      "tex": "960",
+      "word": "nine hundred sixty"
+    },
+    "w4_205_cap_num": {
+      "auxiliary": false,
+      "key": "w4_205_cap_num",
+      "note": "Exact displacement cap numerator (w4_205)",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "w4_205_gap_den": {
+      "auxiliary": false,
+      "key": "w4_205_gap_den",
+      "note": "Exact displacement denominator (w4_205)",
+      "ratio": null,
+      "raw": "7680",
+      "tex": "7680",
+      "word": "seven thousand six hundred eighty"
+    },
+    "w4_205_gap_num": {
+      "auxiliary": false,
+      "key": "w4_205_gap_num",
+      "note": "Exact displacement numerator (w4_205)",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "w4_205_k": {
+      "auxiliary": false,
+      "key": "w4_205_k",
+      "note": "Cantor-gap witness multiplier k = d*m + r (w4_205)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "w4_205_m": {
+      "auxiliary": false,
+      "key": "w4_205_m",
+      "note": "Cantor-gap witness quotient m (w4_205)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "w4_205_n": {
+      "auxiliary": false,
+      "key": "w4_205_n",
+      "note": "Cantor-gap witness modulus (w4_205)",
+      "ratio": null,
+      "raw": "205",
+      "tex": "205",
+      "word": "two hundred five"
+    },
+    "w5_279018_cap_den": {
+      "auxiliary": false,
+      "key": "w5_279018_cap_den",
+      "note": "Exact displacement cap denominator (w5_279018)",
+      "ratio": null,
+      "raw": "54687500",
+      "tex": "54{,}687{,}500",
+      "word": null
+    },
+    "w5_279018_cap_num": {
+      "auxiliary": false,
+      "key": "w5_279018_cap_num",
+      "note": "Exact displacement cap numerator (w5_279018)",
+      "ratio": null,
+      "raw": "279023",
+      "tex": "279{,}023",
+      "word": "two hundred seventy-nine thousand twenty-three"
+    },
+    "w5_279018_gap_den": {
+      "auxiliary": false,
+      "key": "w5_279018_gap_den",
+      "note": "Exact displacement denominator (w5_279018)",
+      "ratio": null,
+      "raw": "87500",
+      "tex": "87{,}500",
+      "word": "eighty-seven thousand five hundred"
+    },
+    "w5_279018_gap_num": {
+      "auxiliary": false,
+      "key": "w5_279018_gap_num",
+      "note": "Exact displacement numerator (w5_279018)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "w5_279018_k": {
+      "auxiliary": false,
+      "key": "w5_279018_k",
+      "note": "Cantor-gap witness multiplier k = d*m + r (w5_279018)",
+      "ratio": null,
+      "raw": "467",
+      "tex": "467",
+      "word": "four hundred sixty-seven"
+    },
+    "w5_279018_m": {
+      "auxiliary": false,
+      "key": "w5_279018_m",
+      "note": "Cantor-gap witness quotient m (w5_279018)",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "w5_279018_n": {
+      "auxiliary": false,
+      "key": "w5_279018_n",
+      "note": "Cantor-gap witness modulus (w5_279018)",
+      "ratio": null,
+      "raw": "279018",
+      "tex": "279{,}018",
+      "word": "two hundred seventy-nine thousand eighteen"
+    }
+  }
+}
