@@ -1,4 +1,4 @@
-# Repunit Bound for Zeroless Multiples (`ZerolessMultipleExtremalBounds`)
+# Repunit bound for zeroless multiples: proved for b < n < b^3 (b not dividing n) and bridging; open b >= 4
 
 Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization establishing all 12 proved theorems, corollaries, and propositions on the repunit bound for zeroless multiples `(b - 1) Z_b(n) + 2 <= n` (equivalently `M_b(n) <= n(n - 2)/(b - 1)`), sharp at `n = b^j + 1`.
 
